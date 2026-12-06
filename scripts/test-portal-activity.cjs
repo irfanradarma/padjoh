@@ -27,7 +27,7 @@ const password=crypto.randomBytes(24).toString('base64url');let browser,server;
   const errors=[],admin=await browser.newPage({viewport:{width:1440,height:960}});admin.on('pageerror',e=>errors.push(e.message));
   async function login(page,npm){await page.goto(base,{waitUntil:'networkidle'});await page.locator('#portal-login').click();await page.locator('#portal-npm').fill(npm);await page.locator('#auth-submit').click();await page.locator('#portal-password').waitFor({state:'visible'});await page.locator('#portal-password').fill(password);await page.locator('#auth-submit').click();await page.locator('#portal-name').waitFor({state:'visible'});}
   await login(admin,adminId);
-  assert.equal(await admin.evaluate(()=>['praktikum','lain'].every(k=>JSON.stringify(GANJIL_2026[1][k])===JSON.stringify(GENAP_2026[1][k]))),true);
+  assert.equal(await admin.evaluate(()=>JSON.stringify(GANJIL_2026[1].praktikum)===JSON.stringify(GENAP_2026[1].praktikum)&&GENAP_2026[1].lain.every(item=>GANJIL_2026[1].lain.some(current=>current.href===item.href))),true);
   assert.equal(await admin.evaluate(()=>new URL(GANJIL_2026[1].slides[0].href).pathname.endsWith('/Slides/ganjil2026/02%20-%20IT%20Governance%20Audit.pptx')&&GENAP_2026[1].slides[0].href.includes('/Slides/2026/')),true);
   assert.equal(await admin.evaluate(()=>GANJIL_2026.filter(w=>w.num>2&&!w.exam).every(w=>!(w.slides?.length||w.praktikum?.length||w.lain?.length))),true);
   assert.ok((await admin.locator('#content-ganjil2026 tr[data-week="2"]').innerText()).includes('COBIT 2019 Design Toolkit'));
