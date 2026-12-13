@@ -4,7 +4,7 @@ const path = require('node:path')
 const vm = require('node:vm')
 const { webcrypto } = require('node:crypto')
 
-const root = path.resolve(__dirname, '..')
+const root = path.resolve(__dirname, '../..')
 const html = fs.readFileSync(path.join(root, 'docs/cisa-domain-4-5-case-quiz.html'), 'utf8')
 const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1]
 assert.ok(script, 'Worksheet script exists')

@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from lxml import etree as E
 import json, posixpath, re
 
-WORK=Path('tmp/cobit-week2')
+WORK=Path(__file__).resolve().parents[2]/'tmp/cobit-week2'
 P='http://schemas.openxmlformats.org/presentationml/2006/main'
 R='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 REL='http://schemas.openxmlformats.org/package/2006/relationships'

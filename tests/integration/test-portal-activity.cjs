@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright-core');
 function query(sql){const out=execFileSync(process.execPath,['C:/Program Files/nodejs/node_modules/supabase/dist/supabase.js','db','query','--linked',sql],{encoding:'utf8',maxBuffer:5e6,stdio:['ignore','pipe','pipe']});return JSON.parse(out.slice(out.indexOf('{'))).rows;}
-const root=path.resolve('../Audit SI'),nonce=Date.now(),adminId='staradmin'+nonce,aId='stara'+nonce,bId='starb'+nonce,pendingId='starp'+nonce,classA='STAR-QA-A-'+nonce,classB='STAR-QA-B-'+nonce;
+const root=path.resolve(__dirname, '../../../Audit SI'),nonce=Date.now(),adminId='staradmin'+nonce,aId='stara'+nonce,bId='starb'+nonce,pendingId='starp'+nonce,classA='STAR-QA-A-'+nonce,classB='STAR-QA-B-'+nonce;
 const password=crypto.randomBytes(24).toString('base64url');let browser,server;
 (async()=>{
  const {authConfig:c}=await import(pathToFileURL(path.join(root,'portal-auth-config.js')).href);

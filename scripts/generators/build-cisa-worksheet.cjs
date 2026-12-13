@@ -3,7 +3,7 @@ const crypto = require('node:crypto')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const root = path.resolve(__dirname, '..')
+const root = path.resolve(__dirname, '../..')
 const sourcePath = path.join(root, 'docs/cisa-domain-4-5-case-quiz.source.local.html')
 const outputPath = path.join(root, 'docs/cisa-domain-4-5-case-quiz.html')
 const envPath = path.join(root, '.env.cisa-worksheet.local')

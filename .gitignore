@@ -1,9 +1,27 @@
 node_modules
 dist
 .env
-.env.local
-.env.cisa.local
-.env.cisa-worksheet.local
+.env.*
+!.env.example
 docs/cisa-domain-4-5-case-quiz.source.local.html
 *.log
 .DS_Store
+
+# Local student records, assessment exports, and working files (keep on disk).
+/UAS/
+/outputs/
+/tmp/
+/local-data/
+/.tmp-*/
+/scripts/local/
+__pycache__/
+*.py[cod]
+/supabase/.temp/
+/.claude/settings.local.json
+
+# Local teaching copies; publish deliberately when ready.
+/docs/audit-incident-data-explorer.html
+/docs/kunci-jawaban-uas-prep-cisa-audit.html
+/docs/sql-study-case-class-activity-slides.html
+/docs/usulan-soal-uas-cisa-domain-4-5.html
+/sql/register_ganjil2026_sisfo.sql

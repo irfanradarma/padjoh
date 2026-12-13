@@ -80,7 +80,7 @@ The dataset also contains sufficient contradictory context to require audit judg
 ## Validation command
 
 ```powershell
-python scripts/verify-audit-incident-lab.py
+python tests/data/verify-audit-incident-lab.py
 ```
 
 All automated validation checks must pass before deployment.

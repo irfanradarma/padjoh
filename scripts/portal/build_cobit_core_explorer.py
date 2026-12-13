@@ -2,9 +2,10 @@
 from pathlib import Path
 import fitz, re, json, hashlib, unicodedata
 
-ROOT=Path('../Audit SI').resolve()
+JOURNAL_ROOT=Path(__file__).resolve().parents[2]
+ROOT=JOURNAL_ROOT.parent/'Audit SI'
 SOURCE=ROOT/'Externals/COBIT_2019_Framework_Governance.pdf'
-CACHE=Path('tmp/cobit-explorer/cache');CACHE.mkdir(parents=True,exist_ok=True)
+CACHE=(JOURNAL_ROOT/'tmp/cobit-explorer/cache');CACHE.mkdir(parents=True,exist_ok=True)
 DOCUMENT=fitz.open(SOURCE)
 OBJECTIVE=re.compile(r'(?:Governance|Management) Objective:\s*((?:EDM|APO|BAI|DSS|MEA)\d{2})\s*[\u2014\u2013-]\s*(.*?)\s*Focus Area:',re.S|re.I)
 COMPONENT=re.compile(r'^([A-G])\.\s*Component:')
@@ -130,11 +131,11 @@ for obj in data:
         if not nums or nums!=list(range(1,max(nums)+1)):report['issues'].append([p['id'],'activity numbering',nums])
         if any(a['level'] is None for a in p['activities']):report['issues'].append([p['id'],'missing capability level'])
 payload={'version':'COBIT 2019','source':'COBIT 2019 Framework: Governance and Management Objectives','copyright':'© 2018 ISACA. All rights reserved.','sourceSha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'objectives':data,'stats':{k:report[k] for k in ['objectives','domains','practices','activities']}}
-Path('tmp/cobit-explorer/data.json').write_text(json.dumps(payload,ensure_ascii=False),encoding='utf-8')
-Path('tmp/cobit-explorer/extraction-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+(JOURNAL_ROOT/'tmp/cobit-explorer/data.json').write_text(json.dumps(payload,ensure_ascii=False),encoding='utf-8')
+(JOURNAL_ROOT/'tmp/cobit-explorer/extraction-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(report,ensure_ascii=False,indent=2))
 assert not report['issues'],report['issues']
-template=Path('scripts/cobit_core_explorer.template.html')
+template=Path(__file__).with_name('cobit_core_explorer.template.html')
 if template.exists():
     text=template.read_text(encoding='utf-8').replace('/*__COBIT_DATA__*/',json.dumps(payload,ensure_ascii=False).replace('</','<\\/'))
     target=ROOT/'Externals/cobit-2019-core-model-explorer.html';target.write_text(text,encoding='utf-8');print('WROTE',target,target.stat().st_size)

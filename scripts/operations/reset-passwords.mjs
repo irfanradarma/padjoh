@@ -1,6 +1,6 @@
 /**
  * One-time script: reset all student passwords to a master password.
- * Run: node scripts/reset-passwords.mjs
+ * Run: node scripts/operations/reset-passwords.mjs
  */
 
 import { createClient } from '@supabase/supabase-js'

@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');const {pathToFileURL}=require('node:url');const {chromium}=require('playwright-core');
 function query(sql){const out=execFileSync(process.execPath,['C:/Program Files/nodejs/node_modules/supabase/dist/supabase.js','db','query','--linked',sql],{encoding:'utf8',maxBuffer:5*1024*1024,stdio:['ignore','pipe','pipe']});return JSON.parse(out.slice(out.indexOf('{'))).rows;}
-const root=path.resolve('../Audit SI'),nonce=Date.now(),adminId='portala'+nonce,studentId='portals'+nonce,pendingId='portalp'+nonce;
+const root=path.resolve(__dirname, '../../../Audit SI'),nonce=Date.now(),adminId='portala'+nonce,studentId='portals'+nonce,pendingId='portalp'+nonce;
 const password=crypto.randomBytes(24).toString('base64url');let browser,server;
 (async()=>{const {authConfig:c}=await import(pathToFileURL(path.join(root,'portal-auth-config.js')).href);
 const rpc=async(name,args,token)=>{const r=await fetch(c.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:c.anonKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(args||{})});return {status:r.status,body:await r.json()};};

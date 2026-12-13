@@ -1,5 +1,6 @@
 const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert/strict'),{pathToFileURL}=require('url'),{chromium}=require('playwright-core');
-const root=path.resolve('../Audit SI'),file=path.join(root,'Externals/cobit-2019-core-model-explorer.html');
+const root=path.resolve(__dirname, '../../../Audit SI'),file=path.join(root,'Externals/cobit-2019-core-model-explorer.html');
+fs.mkdirSync('tmp/cobit-explorer',{recursive:true});
 let browser,server;
 (async()=>{try{
  server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost');const f=path.join(root,decodeURIComponent(url.pathname));fs.readFile(f,(e,b)=>{if(e){res.writeHead(404).end();return;}res.setHeader('Content-Type',f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':'application/octet-stream');res.end(b);});});await new Promise(r=>server.listen(0,'127.0.0.1',r));

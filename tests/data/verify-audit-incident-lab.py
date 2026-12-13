@@ -5,7 +5,7 @@ import re
 import sqlite3
 
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "sql" / "audit_incident_lab.sql"
 
 

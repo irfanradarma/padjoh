@@ -1,6 +1,7 @@
 ﻿$ErrorActionPreference='Stop'
-$root=(Resolve-Path '..\Audit SI').Path
-$work=Join-Path (Get-Location) 'tmp\cobit-week2'
+$journalRoot=(Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$root=(Resolve-Path (Join-Path $journalRoot '..\Audit SI')).Path
+$work=Join-Path $journalRoot 'tmp\cobit-week2'
 $source=Join-Path $work 'source.pptx'
 $candidate=Join-Path $work 'candidate.pptx'
 $render=Join-Path $work 'rendered'

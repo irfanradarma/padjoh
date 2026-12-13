@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node tests/unit/test-cisa-submission-workflow.cjs && node tests/unit/test-cisa-submission-ui.mjs",
+    "test:worksheet": "node tests/unit/test-cisa-worksheet.cjs",
+    "test:browser": "node tests/browser/test-portal-ganjil.cjs && node tests/browser/test-lesson-style.cjs && node tests/browser/test-cobit-core-explorer.cjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.3",
@@ -22,6 +25,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
+    "playwright-core": "1.63.0",
     "vite": "^5.4.0"
   }
 }

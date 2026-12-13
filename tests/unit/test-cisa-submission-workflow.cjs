@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const root = path.resolve(__dirname, '..')
+const root = path.resolve(__dirname, '../..')
 const edgeSource = fs.readFileSync(path.join(root, 'supabase/functions/cisa-case-submission/index.ts'), 'utf8')
 const uiSource = fs.readFileSync(path.join(root, 'src/pages/CisaCaseSubmissions.jsx'), 'utf8')
 
