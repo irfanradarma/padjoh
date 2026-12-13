@@ -12,7 +12,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT=Path(__file__).resolve().parents[2]
 PORTAL=ROOT.parent/'Audit SI'
-WORK=ROOT/'tmp/portal-assignments/pdf'
+WORK=ROOT/'tmp/portal-assignments/pdf-teams'
 OUT=PORTAL/'Externals/assignments/contoh-laporan-it-governance.pdf'
 WORK.mkdir(parents=True,exist_ok=True);OUT.parent.mkdir(parents=True,exist_ok=True)
 pdfmetrics.registerFont(TTFont('Body','C:/Windows/Fonts/calibri.ttf'))
@@ -78,28 +78,19 @@ items=[
  ('5','Tinjau advisori pemasok dan ancaman baru secara berkala; dokumentasikan penilaian dampak serta keputusan tindakan pada lingkungan perusahaan.','Analis keamanan','Register advisori, asesmen relevansi, dan tindak lanjut','Mingguan')])
 ]
 
-add('CONTOH LAPORAN INDIVIDU','SmallX')
+add('CONTOH LAPORAN KELOMPOK','SmallX')
 add('Designing to-do-list for<br/>IT Governance Improvement','TitleX')
-add('<b>Nama:</b> Mahasiswa Contoh &nbsp; | &nbsp; <b>NPM:</b> 0000000000<br/><b>Kelas:</b> Kelas ilustrasi &nbsp; | &nbsp; <b>Organisasi:</b> PT Delta Transaksi (ilustrasi keenam)')
+add('<b>Kelompok:</b> 01 &nbsp; | &nbsp; <b>Kelas:</b> Kelas ilustrasi<br/><b>Anggota:</b> Mahasiswa Contoh A (0000000001), Mahasiswa Contoh B (0000000002)<br/><b>Organisasi:</b> PT Delta Transaksi (ilustrasi keenam)')
 add('1. Lima objective prioritas','H1X')
 table(['Peringkat','Objective COBIT 2019','Importance*'],[[i+1,code+' - '+name,score] for i,(code,name,score,*_) in enumerate(items)],[53,371,87])
-add('<b>*Seluruh angka importance dalam contoh ini merupakan ilustrasi format, bukan keluaran Excel yang sudah dihitung.</b> Pada laporan Anda, gunakan lima hasil akhir toolkit sendiri, lampirkan screenshot asli hasilnya, dan jelaskan bila ada nilai seri. Importance menunjukkan prioritas relatif, bukan nilai maturity/capability.','SmallX')
+add('<b>*Seluruh angka importance dalam contoh ini merupakan ilustrasi format, bukan keluaran Excel yang sudah dihitung.</b> Pada laporan Anda, gunakan lima hasil akhir toolkit kelompok, unggah Excel toolkit secara terpisah, dan jelaskan bila ada nilai seri. Bukti toolkit tidak perlu dilampirkan pada PDF. Importance menunjukkan prioritas relatif, bukan nilai maturity/capability.','SmallX')
 add('Konteks organisasi ilustrasi','H2X')
 add('PT Delta Transaksi melayani integrasi transaksi digital untuk mitra usaha dengan 180 pegawai. Layanan inti berjalan sepanjang hari dan bergantung pada aplikasi vendor serta cloud. Direksi mengutamakan transaksi yang dapat dipercaya dan kesinambungan kontrak, sambil menambah mitra secara bertahap. Catatan kejadian masih tersebar, batas penerimaan risiko belum disepakati dewan, dan bukti pemulihan layanan belum mencakup seluruh dependensi. Data identitas mitra diproses organisasi. Percobaan phishing meningkat, tetapi tidak ada kebocoran yang telah terkonfirmasi. Perbaikan harus berjalan tanpa mengganti seluruh sistem dan dengan tim internal terbatas.')
-add('Kelima objective di atas dipakai sebagai contoh cara menulis laporan. Pemetaan perlu dibuktikan melalui input dan perhitungan toolkit; narasi singkat ini tidak membuktikan angka importance tertentu. Kasus ini tidak menggantikan varian organisasi yang dibagikan melalui akun portal Anda.','SmallX')
-story.append(PageBreak())
-add('2. Dasar penilaian dan bukti toolkit','H1X')
-add('Ringkasan berikut menunjukkan cara membedakan fakta dan asumsi. Dalam laporan sebenarnya, tambahkan nilai/skala input Excel Anda untuk tiap faktor agar hubungan dengan hasil dapat diperiksa.')
-factors=[('DF1 Strategi','Kepercayaan layanan dan kesinambungan kontrak; ekspansi bertahap.','Pertumbuhan tidak otomatis diberi bobot tertinggi.'),('DF2 Sasaran','Integritas transaksi, kepastian layanan dan manfaat investasi.','Urutan sasaran dibahas dengan pemilik layanan.'),('DF3 Profil risiko','Dependensi vendor/cloud dan ketidakjelasan batas risiko.','Penilaian likelihood/impact adalah asumsi kerja yang dijelaskan.'),('DF4 Isu TI','Data kejadian tersebar, bukti pemulihan belum menyeluruh.','Tidak menyimpulkan seluruh kontrol gagal.'),('DF5 Ancaman','Percobaan phishing meningkat.','Tidak menganggap serangan canggih/kebocoran sudah terjadi.'),('DF6 Kepatuhan','Data identitas serta kewajiban kontrak relevan.','Daftar kewajiban rinci perlu divalidasi dengan fungsi hukum.'),('DF7 Peran TI','Layanan inti bergantung pada TI sepanjang hari.','Peran operasional kritis dibedakan dari inovasi produk.'),('DF8 Sourcing','Internal + aplikasi vendor + cloud.','Pembagian proporsi mengikuti definisi workbook.'),('DF9 Implementasi','Metode pengembangan tidak dijelaskan.','Asumsikan pola campuran; tandai untuk klarifikasi.'),('DF10 Adopsi teknologi','Tidak ada kebutuhan menjadi pelopor.','Asumsikan pengadopsi teknologi matang dan berdukungan.'),('DF11 Ukuran','180 pegawai.','Gunakan petunjuk size adjustment pada toolkit.')]
-table(['Faktor','Fakta / dasar konteks','Asumsi dan batas penilaian'],factors,[90,215,206])
-add('Bukti output akhir yang harus ada pada submission Anda','H2X')
-add('Tempel screenshot asli worksheet ringkasan akhir/refinement atau dashboard toolkit yang menunjukkan ranking dan importance. Pastikan judul, kode objective, angka, dan hasil lima besar terbaca. Contoh ini tidak menampilkan screenshot Excel buatan karena belum menjalankan penilaian faktual untuk varian mahasiswa. Tabel di halaman 1 hanya memperlihatkan bentuk pelaporannya.','SmallX')
-add('Jika lima besar memuat nilai seri, catat kandidat yang seri, pilih sesuai kebutuhan organisasi, dan jelaskan alasan. Jangan merekayasa input agar sesuai dengan objective pada contoh.','SmallX')
-
+add('Kelima objective di atas dipakai sebagai contoh cara menulis laporan. Pemetaan perlu dibuktikan melalui input dan perhitungan toolkit; narasi singkat ini tidak membuktikan angka importance tertentu. Kasus ini tidak menggantikan varian organisasi kelompok Anda. Satu perwakilan mengunggah satu PDF laporan dan satu Excel toolkit; submission tersebut berlaku untuk seluruh anggota.','SmallX')
 source=fitz.open(PORTAL/'Externals/COBIT_2019_Framework_Governance.pdf')
 for index,(code,name,score,practice,practice_name,page_no,rationale,rows) in enumerate(items,1):
     story.append(PageBreak())
-    add(f'3.{index} {code} - {name}','H1X')
+    add(f'2.{index} {code} - {name}','H1X')
     add(f'<b>Practice yang dipilih:</b> {practice} {escape(practice_name)}')
     add(rationale)
     page=source[page_no]
@@ -123,7 +114,7 @@ for index,(code,name,score,practice,practice_name,page_no,rationale,rows) in enu
     add('Batas cakupan: memilih satu practice per objective menunjukkan prioritas awal, bukan menyatakan objective tersebut sudah terpenuhi seluruhnya. Pada implementasi, kebutuhan practice lain dan ketergantungannya tetap perlu ditinjau.','SmallX')
 
 story.append(PageBreak())
-add('4. Mengapa prioritas ini diperlukan','H1X')
+add('3. Mengapa prioritas ini diperlukan','H1X')
 add('Kelima objective membentuk rangkaian keputusan dan tindakan yang saling mendukung. EDM03 menempatkan pembahasan risiko pada tingkat pimpinan: organisasi perlu menyepakati dampak apa yang dapat diterima, batas toleransi, dan kapan keputusan harus dieskalasi. Hal ini penting karena ketergantungan layanan transaksi pada vendor dan cloud membuat keputusan menerima gangguan atau akses eksternal tidak layak diserahkan sepenuhnya kepada tim teknis. Arahan pimpinan menjadi dasar penilaian, bukan daftar masalah tanpa ambang keputusan.')
 add('APO12 kemudian menyediakan bahan untuk menjalankan arahan tersebut. Catatan kejadian yang tersebar perlu dihimpun menggunakan definisi konsisten agar pimpinan dapat membedakan pola nyata, informasi yang belum lengkap, dan dugaan sebab. Practice pengumpulan data tidak serta-merta menyelesaikan analisis maupun respons risiko; ia membuat tahap-tahap tersebut dapat dilakukan dengan bukti yang lebih baik. Temuan baru dari pengumpulan data juga dapat mengubah penilaian awal yang digunakan pada toolkit.')
 add('APO13 menghubungkan kebutuhan perlindungan data dengan cara kerja organisasi. Kerangka ISMS memberi cakupan, otorisasi dan tanggung jawab sehingga kontrol tidak bergantung pada inisiatif individu. DSS05.01 menangani kebutuhan operasional yang lebih segera: memastikan proteksi malware, penyaringan, pelatihan, dan pembaruan benar-benar menjangkau fasilitas pemrosesan. Pemasangan alat saja tidak menggantikan pengelolaan keamanan, sedangkan pengesahan kebijakan saja belum membuktikan perangkat terlindungi. Kedua lapisan itu perlu berjalan bersama.')

@@ -1,0 +1,58 @@
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const {chromium}=require('playwright-core');
+const root=path.resolve(__dirname,'../../../Audit SI'),out=path.resolve('tmp/portal-assignments/team-ui');fs.mkdirSync(out,{recursive:true});
+const assignment='61213000-0000-4000-8000-000000000001',team1='00000000-0000-4000-8000-000000000011',team2='00000000-0000-4000-8000-000000000012';
+const members=[{npm:'4131230001',name:'Anggota Alpha'},{npm:'4131230002',name:'Anggota Beta'}],others=[{npm:'4131230003',name:'Anggota Gamma'},{npm:'4131230004',name:'Anggota Delta'},{npm:'4131230005',name:'Anggota Epsilon'}];
+const teams=[{id:team1,label:'Kelompok 01',number:1,class:'7-Sisfo-2',variant:2,members},{id:team2,label:'Kelompok 02',number:2,class:'7-Sisfo-4',variant:4,members:others}];
+const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost'),file=path.resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}fs.readFile(file,(e,b)=>{if(e){res.writeHead(404).end();return;}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.pdf':'application/pdf','.webp':'image/webp'})[path.extname(file)]||'application/octet-stream');res.end(b);});});
+let browser,saved=null,pdfUploads=0,excelUploads=0,rpcAttempts=0,failExcel=true,failConfirmation=true;const errors=[];
+(async()=>{try{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=process.env.PORTAL_ASSIGNMENTS_TEST_URL||'http://127.0.0.1:'+server.address().port;
+ browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+ async function actor(index,admin=false){
+  const context=await browser.newContext(),page=await context.newPage(),person=index<2?members[index]:others[0],own=teams[index<2?0:1];page.setDefaultTimeout(12000);await page.clock.setFixedTime(new Date('2026-12-14T06:00:00Z'));page.on('pageerror',e=>errors.push(e.message));
+  const user={id:'00000000-0000-4000-8000-00000000000'+(index+1),email:person.npm+'@npm.app',aud:'authenticated',role:'authenticated'};
+  const token=Buffer.from('{}').toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:user.id,exp:1893456000,aud:'authenticated',role:'authenticated'})).toString('base64url')+'.mock';
+  const current=()=>own.id===team1?saved:null;
+  await context.route('**/*.supabase.co/**',async route=>{
+   const req=route.request(),url=req.url();let data={},status=200;const body=()=>req.postDataJSON();
+   if(url.includes('/auth/v1/token'))data={access_token:token,refresh_token:'mock',expires_in:3600,token_type:'bearer',user};
+   else if(url.includes('/auth/v1/logout')){await route.fulfill({status:204});return;}
+   else if(url.includes('/rpc/npm_login_status'))data='registered';
+   else if(url.includes('/rpc/get_my_profile'))data={id:user.id,npm:person.npm,name:person.name,class:admin?'admin':own.class,is_admin:admin,must_change_password:false};
+   else if(url.includes('/rpc/portal_assignment_list'))data={is_admin:admin,tasks:[{id:assignment,title:'Designing to-do-list for IT Governance Improvement',slug:'it-governance-improvement',submission_mode:'team',classes:['7-Sisfo-2','7-Sisfo-4'],due_at:'2026-12-18T16:59:59Z',published:true,variant:admin?null:own.variant,team:admin?null:own,submission:admin?null:current()}]};
+   else if(url.includes('/rpc/portal_assignment_detail'))data={variant:admin?(body().p_variant||1):own.variant,title:'Kasus Organisasi Bersama',sections:Array.from({length:6},(_,i)=>({heading:'Bagian '+(i+1),body:'Konteks organisasi '+(i+1)+'. '+('Kerjakan bersama anggota kelompok dan rancang prioritas berdasarkan fakta yang diberikan. ').repeat(6)}))};
+   else if(url.includes('/rpc/portal_assignment_team_submit')){
+    rpcAttempts++;const v=body();if(saved&&saved.pdf_path===v.p_pdf_path&&saved.excel_path===v.p_excel_path)data={submission:saved,old_paths:[]};
+    else if(v.p_expected_revision!==(saved?.revision||0)){status=400;data={message:'Submission kelompok telah berubah. Muat ulang dan periksa file terakhir sebelum menggantinya.'};}
+    else{saved={pdf_path:v.p_pdf_path,pdf_name:v.p_pdf_name,pdf_size:100,excel_path:v.p_excel_path,excel_name:v.p_excel_name,excel_size:1000,submitted_by_npm:person.npm,submitted_at:'2026-12-14T06:00:00Z',revision:(saved?.revision||0)+1};if(failConfirmation){failConfirmation=false;status=500;data={message:'Respons terputus setelah tersimpan'};}else data={submission:saved,old_paths:[]};}
+   }
+   else if(url.includes('/rpc/admin_portal_assignment_progress')){const cls=body().p_class,selected=teams.filter(t=>!cls||t.class===cls).map(t=>({...t,submission:t.id===team1?saved:null}));data={teams:selected,students:selected.flatMap(t=>t.members.map(m=>({...m,class:t.class,team:t,variant:t.variant,submission:t.submission}))),classes:['7-Sisfo-2','7-Sisfo-4']};}
+   else if(url.includes('/rpc/admin_get_login_logs')||url.includes('/rpc/admin_portal_users'))data=[];
+   else if(url.includes('/storage/v1/object/sign/'))data={signedURL:'/object/sign/portal-assignment-reports/mock?token=fixture'};
+   else if(url.includes('/storage/v1/object/')&&req.method()==='POST'){
+    if(url.split('?')[0].endsWith('.xlsx')){excelUploads++;if(failExcel){failExcel=false;status=500;data={message:'Gangguan unggah Excel'};}else data={Key:'fixture'};}else{pdfUploads++;data={Key:'fixture'};}
+   }
+   await route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
+  });
+  await page.goto(base,{waitUntil:'domcontentloaded',timeout:30000});await page.locator('#portal-login').click();await page.locator('#portal-npm').fill(person.npm);await page.locator('#auth-submit').click();await page.locator('#portal-password').waitFor({state:'visible'});await page.locator('#portal-password').fill('mock-password');await page.locator('#auth-submit').click();await page.locator('#portal-tasks').waitFor({state:'visible'});await page.locator('#portal-tasks').click();await page.locator('.task-card>summary').click();return page;
+ }
+ const a=await actor(0),b=await actor(1),c=await actor(2);
+ for(const page of [a,b]){assert.equal(await page.locator('.task-team li').count(),2);assert.match(await page.locator('.task-team').innerText(),/Anggota Alpha/);assert.match(await page.locator('.task-team').innerText(),/Anggota Beta/);await page.getByRole('tab',{name:'Konteks organisasi'}).click();await page.locator('.case-top').filter({hasText:'Varian 2'}).waitFor();}
+ assert.equal(await c.locator('.task-team li').count(),3);await c.getByRole('tab',{name:'Konteks organisasi'}).click();await c.locator('.case-top').filter({hasText:'Varian 4'}).waitFor();
+ async function files(page,label){await page.getByRole('tab',{name:'Submit laporan',exact:true}).click();await page.locator('[data-file-kind=pdf]').setInputFiles({name:label+'.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.7\nFixture report')});await page.locator('[data-file-kind=excel]').setInputFiles(path.join(root,'Externals/COBIT-2019-Design-Toolkit.xlsx'));await page.locator('[data-confirm]').check();}
+ await files(a,'Alpha_Report');await files(b,'Beta_Stale_Report');
+ await a.getByRole('button',{name:'Submit PDF + Excel',exact:true}).click();await a.getByRole('button',{name:'Coba simpan lagi'}).waitFor();assert.equal(pdfUploads,1);assert.equal(excelUploads,1);assert.equal(saved,null);assert.match(await a.locator('.task-card>summary').innerText(),/Belum submit/);
+ await a.getByRole('button',{name:'Coba simpan lagi'}).click();await a.locator('[data-upload-message]').filter({hasText:'Respons terputus'}).waitFor();assert.equal(pdfUploads,1);assert.equal(excelUploads,2);assert.equal(saved.revision,1);
+ await a.getByRole('button',{name:'Coba simpan lagi'}).click();await a.locator('[data-upload-message]').filter({hasText:'berhasil tersimpan'}).waitFor();assert.equal(pdfUploads,1);assert.equal(saved.revision,1);
+ await b.bringToFront();await b.evaluate(()=>window.dispatchEvent(new Event('focus')));await b.locator('.task-card>summary').filter({hasText:'Sudah submit'}).waitFor();assert.equal(await b.locator('[data-submitted] [data-file]').count(),2);assert.match(await b.locator('[data-submitted]').innerText(),/Alpha_Report.pdf/);assert.equal(await b.locator('[data-file-kind=pdf]').evaluate(e=>e.files[0].name),'Beta_Stale_Report.pdf');
+ await b.getByRole('button',{name:'Unggah pengganti',exact:true}).click();await b.locator('[data-upload-message]').filter({hasText:'Submission kelompok telah berubah'}).waitFor();assert.equal(saved.revision,1);assert.equal(await b.locator('[data-file-kind=pdf]').evaluate(e=>e.files.length),0);
+ await b.locator('#tasks-reload').click();await b.locator('.task-card:not([open])').waitFor();await b.locator('.task-card>summary').click();await files(b,'Beta_Replacement');await b.getByRole('button',{name:'Unggah pengganti',exact:true}).click();await b.locator('[data-upload-message]').filter({hasText:'berhasil tersimpan'}).waitFor();assert.equal(saved.revision,2);assert.equal(saved.submitted_by_npm,members[1].npm);
+ await a.bringToFront();await a.evaluate(()=>window.dispatchEvent(new Event('focus')));await a.locator('[data-submitted]').filter({hasText:'Beta_Replacement.pdf'}).waitFor();assert.match(await a.locator('[data-submitted]').innerText(),/Versi 2/);assert.equal(await a.locator('[data-submitted] [data-file]').count(),2);await a.screenshot({path:path.join(out,'shared-submission.png'),fullPage:true});
+ await c.bringToFront();await c.evaluate(()=>window.dispatchEvent(new Event('focus')));assert.match(await c.locator('.task-card>summary').innerText(),/Belum submit/);
+ await b.reload();await b.locator('.task-card>summary').waitFor();await b.locator('.task-card>summary').click();await b.getByRole('tab',{name:'Submit laporan',exact:true}).click();await b.locator('[data-submitted]').filter({hasText:'Beta_Replacement.pdf'}).waitFor();assert.equal(await b.locator('[data-submitted] [data-file]').count(),2);
+ const admin=await actor(0,true);await admin.getByRole('tab',{name:'Submission & pengaturan'}).click();await admin.locator('.task-table').waitFor();assert.equal(await admin.locator('.task-table tbody tr').count(),2);assert.match(await admin.locator('[data-progress-summary]').innerText(),/1 dari 2 kelompok.*2 dari 5 mahasiswa/);assert.equal(await admin.locator('.task-table [data-file]').count(),2);await admin.screenshot({path:path.join(out,'admin-groups.png'),fullPage:true});
+ await admin.locator('[data-class]').selectOption('7-Sisfo-4');await admin.locator('[data-progress-summary]').filter({hasText:'0 dari 1 kelompok'}).waitFor();assert.equal(await admin.locator('.task-table tbody tr').count(),1);
+ await c.setViewportSize({width:390,height:844});await c.getByRole('tab',{name:'Instruksi',exact:true}).click();assert.equal(await c.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await c.screenshot({path:path.join(out,'triple-mobile.png'),fullPage:true});
+ assert.deepEqual(errors,[]);console.log(JSON.stringify({ok:true,teamMembersVisible:true,tripleSupported:true,sharedCase:true,partialPackageNotSubmitted:true,resumeWithoutDuplicateUploads:true,confirmationRetryIdempotent:true,teammateAutoStatus:true,teammatePdfAndExcel:true,selectedFilesPreserved:true,staleWriteRejected:true,sharedReplacement:true,otherTeamUnchanged:true,reloadPersists:true,adminGroupedRoster:true,mobile:true,pageErrors:errors}));
+}finally{if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
