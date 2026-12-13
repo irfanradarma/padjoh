@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "node tests/unit/test-cisa-submission-workflow.cjs && node tests/unit/test-cisa-submission-ui.mjs",
     "test:worksheet": "node tests/unit/test-cisa-worksheet.cjs",
-    "test:browser": "node tests/browser/test-portal-ganjil.cjs && node tests/browser/test-lesson-style.cjs && node tests/browser/test-cobit-core-explorer.cjs"
+    "test:browser": "node tests/browser/test-portal-ganjil.cjs && node tests/browser/test-lesson-style.cjs && node tests/browser/test-cobit-core-explorer.cjs",
+    "test:assignments": "node tests/unit/test-portal-assignment-validation.mjs && node tests/browser/test-portal-assignments.cjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.3",
