@@ -1,0 +1,217 @@
+{
+  "EDM03.01": [
+    ["Petakan ketergantungan transaksi Delta pada aplikasi, vendor, data identitas dan tenaga kunci untuk memahami sumber risikonya.", "Peta konteks dan risiko utama layanan transaksi"],
+    ["Rumuskan batas penerimaan risiko terhadap integritas transaksi, data pelanggan dan ketersediaan layanan untuk disahkan pimpinan.", "Pernyataan risk appetite dan dasar bisnisnya"],
+    ["Turunkan appetite menjadi batas toleransi dan kondisi pengecualian yang dapat diterima; tandai angka awal sebagai usulan.", "Matriks toleransi risiko dan pengecualian"],
+    ["Bandingkan strategi risiko TI dengan strategi perusahaan serta kemampuan menanggung kerugian agar appetite tidak melampaui kapasitas.", "Analisis keselarasan dan kapasitas risiko"],
+    ["Masukkan penilaian risiko TI ke keputusan integrasi mitra dan perubahan layanan material sebelum keputusan diambil.", "Usulan keputusan bisnis dengan analisis risiko"],
+    ["Tinjau apakah pengelolaan risiko sesuai kapasitas kerugian perusahaan dan toleransi pimpinan, termasuk pengecualian yang telah diterima.", "Hasil penelaahan kesesuaian pengelolaan risiko"],
+    ["Identifikasi kebutuhan kompetensi risiko TI dan sediakan dukungan personel atau spesialis agar kebutuhan tersebut terpenuhi.", "Peta kebutuhan kompetensi dan dukungan risiko TI"]
+  ],
+  "EDM03.02": [
+    ["Tetapkan arahan agar strategi risiko diterjemahkan ke prosedur integrasi mitra, penggunaan cloud dan operasi transaksi.", "Arahan integrasi strategi risiko ke proses kerja"],
+    ["Arahkan penyusunan komunikasi risiko yang menjangkau pimpinan, unit bisnis, TI dan mitra layanan sesuai kebutuhan informasinya.", "Arahan dan rancangan komunikasi risiko lintas pihak"],
+    ["Sahkan mekanisme respons dan eskalasi saat risiko berubah, termasuk apa yang harus dilaporkan, kepada siapa dan melalui kanal apa.", "Prinsip eskalasi dan mekanisme respons perubahan risiko"],
+    ["Pastikan staf maupun mitra dapat melaporkan risiko, peluang dan masalah layanan tanpa harus menunggu jalur informal pribadi.", "Kebijakan serta kanal pelaporan risiko terbuka"],
+    ["Setujui sasaran, ukuran dan cara pengumpulan informasi risiko agar laporan pimpinan berasal dari definisi yang konsisten.", "Sasaran, definisi ukuran dan metode pelaporan risiko"]
+  ],
+  "EDM03.03": [
+    ["Sampaikan masalah pengelolaan risiko transaksi dan ketergantungan pemasok kepada dewan atau komite eksekutif.", "Laporan isu risiko kepada pimpinan"],
+    ["Bandingkan profil risiko aktual dengan appetite dan toleransi yang telah disepakati serta tunjukkan bagian yang melampauinya.", "Perbandingan profil risiko dengan batas penerimaan"],
+    ["Telaah penyimpangan sasaran pengelolaan risiko, cari penyebabnya dan arahkan tindakan koreksi terhadap penyebab tersebut.", "Analisis penyimpangan dan keputusan koreksi"],
+    ["Sediakan informasi yang memungkinkan pemangku kepentingan utama menelaah kemajuan pencapaian sasaran risiko perusahaan.", "Bahan penelaahan kemajuan dan catatan tanggapan"]
+  ],
+  "APO12.01": [
+    ["Tetapkan metode pencatatan, klasifikasi dan analisis data risiko transaksi, akses dan gangguan dalam satu pendekatan.", "Metode dan format repositori risiko"],
+    ["Kumpulkan fakta layanan kritis, kontrak, dependensi vendor, volume transaksi dan perubahan lingkungan bisnis.", "Daftar data konteks beserta sumbernya"],
+    ["Sepakati taksonomi risiko dan kategori dampak serta kemungkinan agar antarunit mengklasifikasikan kejadian secara konsisten.", "Taksonomi dengan contoh klasifikasi"],
+    ["Satukan informasi kejadian, masalah dan investigasi; pisahkan dampak nyata, perkiraan dan informasi yang belum tersedia.", "Register kejadian dengan bukti pendukung"],
+    ["Telaah data kejadian dan kerugian industri yang kredibel serta nilai relevansinya bagi lingkungan Delta sebelum digunakan.", "Daftar sumber eksternal dan penilaian relevansi"],
+    ["Kelompokkan kejadian sejenis untuk menemukan faktor berulang, misalnya akses vendor yang tidak terkontrol atau perubahan aplikasi.", "Analisis faktor penyebab lintas kejadian"],
+    ["Periksa kondisi yang ada atau tidak ada saat kejadian dan bagaimana kondisi tersebut memengaruhi frekuensi serta besarnya dampak.", "Analisis kondisi kejadian dan bukti verifikasinya"],
+    ["Analisis tren kejadian dan faktor baru untuk mengenali perubahan risiko internal maupun eksternal pada layanan transaksi.", "Analisis tren dan daftar isu risiko yang muncul"]
+  ],
+  "APO12.02": [
+    ["Tentukan ruang lingkup analisis berdasarkan kekritisan layanan transaksi, data identitas dan dependensi pemasok.", "Cakupan analisis risiko dengan alasan pemilihannya"],
+    ["Susun skenario gangguan cloud, penyalahgunaan akses dan kejadian gabungan yang memengaruhi transaksi serta reputasi, berikut kontrol yang diharapkan.", "Skenario risiko dan ekspektasi kontrol/deteksi"],
+    ["Perkirakan kemungkinan dan besaran dampak tiap skenario dengan mempertimbangkan faktor risiko serta kontrol yang benar-benar ada.", "Estimasi risiko dengan asumsi dan bukti kontrol"],
+    ["Bandingkan eksposur tiap skenario dengan appetite dan toleransi; tandai risiko yang tidak dapat diterima.", "Daftar risiko yang melampaui toleransi"],
+    ["Ajukan respons untuk skenario yang melampaui batas, misalnya pengurangan dependensi tunggal atau penguatan akses mitra.", "Usulan respons untuk risiko berlebih"],
+    ["Terjemahkan respons terpilih menjadi kebutuhan proyek dan kontrol utama, misalnya kebutuhan pemulihan serta pembatasan akses.", "Kebutuhan tingkat tinggi dan kontrol yang diharapkan"],
+    ["Validasi hasil analisis risiko dan dampak bisnis terhadap kebutuhan Delta serta periksa kewajaran estimasi dan potensi biasnya.", "Catatan validasi analisis dan koreksi estimasi"],
+    ["Bandingkan manfaat dan biaya menghindari, mengurangi, membagi, menerima atau memanfaatkan risiko sebelum memilih respons.", "Perbandingan opsi dan dasar respons terpilih"]
+  ],
+  "APO12.03": [
+    ["Inventarisasi proses transaksi dan ketergantungannya pada personel, aplikasi, infrastruktur, catatan manual serta pemasok.", "Inventaris proses dan dependensi TI"],
+    ["Sepakati layanan dan sumber daya yang wajib tersedia untuk menjaga proses berjalan serta identifikasi titik ketergantungan yang lemah.", "Daftar layanan esensial dan titik lemah dependensi"],
+    ["Gabungkan skenario risiko menurut kategori, lini layanan dan fungsi agar konsentrasi risiko tidak tersembunyi dalam laporan terpisah.", "Agregasi skenario risiko lintas layanan"],
+    ["Konsolidasikan seluruh informasi risiko yang relevan menjadi satu profil perusahaan dengan sumber dan versi yang jelas.", "Profil risiko TI terkonsolidasi"],
+    ["Masukkan status tindakan penanganan risiko ke profil agar pengurangan risiko yang sudah terjadi dapat dibedakan dari yang baru direncanakan.", "Status tindakan dan dampaknya pada profil risiko"],
+    ["Tentukan indikator yang membantu mengenali tingkat risiko dan perubahannya, menggunakan data yang tersedia dan dapat ditelusuri.", "Daftar indikator risiko beserta sumber datanya"],
+    ["Masukkan kejadian risiko yang benar-benar terjadi beserta dampaknya ke profil risiko perusahaan.", "Profil risiko yang memuat realisasi kejadian"]
+  ],
+  "APO12.04": [
+    ["Laporkan hasil analisis dalam bahasa bisnis, termasuk rentang kemungkinan dan dampak serta ketidakpastiannya jika dapat diestimasi.", "Laporan analisis risiko untuk keputusan bisnis"],
+    ["Jelaskan skenario paling mungkin dan terburuk beserta konsekuensi layanan, reputasi, hukum dan kontrak kepada pengambil keputusan.", "Ringkasan skenario dan konsekuensi bisnis"],
+    ["Komunikasikan profil terkini, efektivitas kontrol, kesenjangan, duplikasi dan status penanganan yang memengaruhi risiko.", "Komunikasi profil risiko dan kesenjangan kontrol"],
+    ["Identifikasi peluang pertumbuhan yang masih sesuai kapasitas risiko, tanpa menganggap setiap peningkatan risiko harus ditolak.", "Analisis peluang dan batas penerimaan risikonya"],
+    ["Masukkan hasil audit, assurance dan penilaian pihak ketiga ke profil; tentukan apakah kesenjangan memerlukan analisis tambahan.", "Pemetaan temuan assurance ke profil risiko"]
+  ],
+  "APO12.05": [
+    ["Inventarisasi kontrol yang ada lalu petakan ke skenario risiko yang ditangani untuk menilai cakupan dan celahnya.", "Inventaris kontrol dan pemetaan ke skenario risiko"],
+    ["Periksa apakah setiap unit memantau risiko serta menerima akuntabilitas untuk beroperasi dalam toleransi unit dan perusahaan.", "Hasil pemeriksaan penerimaan akuntabilitas risiko"],
+    ["Susun kumpulan usulan perbaikan dan peluang bisnis yang seimbang dengan mempertimbangkan biaya, manfaat, profil risiko serta kewajiban.", "Portofolio usulan respons risiko beserta pertimbangannya"]
+  ],
+  "APO12.06": [
+    ["Siapkan dan uji langkah respons untuk kejadian yang dapat mengganggu transaksi secara material, termasuk jalur eskalasi lintas fungsi.", "Prosedur respons kejadian signifikan dan hasil uji"],
+    ["Terapkan respons yang sesuai ketika kejadian terjadi untuk membatasi dampak pada transaksi dan layanan mitra.", "Catatan pelaksanaan respons dan penanganan dampak"],
+    ["Klasifikasikan kejadian, bandingkan dampaknya dengan toleransi, komunikasikan dampak bisnis dan perbarui profil risiko.", "Klasifikasi kejadian dan pembaruan profil risiko"],
+    ["Telaah kerugian maupun peluang yang terlewat untuk menemukan penyebab dasar, bukan hanya gejala teknisnya.", "Analisis penyebab kejadian dan peluang terlewat"],
+    ["Sampaikan penyebab dan kebutuhan perbaikan kepada pengambil keputusan serta masukkan pembelajarannya ke proses tata kelola risiko.", "Rekomendasi perbaikan yang terhubung ke keputusan risiko"]
+  ],
+  "APO13.01": [
+    ["Tentukan batas ISMS yang mencakup aplikasi transaksi, identitas mitra, integrasi, vendor dan lokasi pendukung; beri alasan untuk pengecualian.", "Ruang lingkup ISMS dan justifikasi pengecualian"],
+    ["Rancang ISMS berdasarkan kebijakan, tujuan layanan, kewajiban kontrak dan konteks risiko Delta.", "Rancangan ISMS yang sesuai konteks organisasi"],
+    ["Selaraskan ISMS dengan pendekatan keamanan perusahaan agar proses dan persetujuannya tidak saling bertentangan.", "Pemetaan keselarasan ISMS dan keamanan perusahaan"],
+    ["Peroleh pengesahan manajemen untuk melaksanakan, mengoperasikan dan mengubah ISMS.", "Dokumen otorisasi penerapan ISMS"],
+    ["Susun dan pelihara statement of applicability yang menjelaskan cakupan serta dasar penerapan pengendalian.", "Statement of applicability yang terkendali"],
+    ["Tetapkan dan komunikasikan peran keamanan, termasuk terkait akses vendor, kejadian keamanan dan pengecualian.", "Pernyataan peran keamanan dan bukti komunikasinya"],
+    ["Sampaikan pendekatan ISMS kepada staf dan mitra yang relevan agar mereka memahami cara perlindungan informasi dijalankan.", "Materi serta bukti komunikasi pendekatan ISMS"]
+  ],
+  "APO13.02": [
+    ["Susun penanganan risiko keamanan dan privasi yang selaras dengan tujuan serta arsitektur Delta, mencakup kontrol dan dukungan yang diperlukan.", "Dokumen penanganan risiko keamanan dan privasi"],
+    ["Inventarisasi komponen solusi keamanan yang sudah dipakai dan kaitkan dengan arsitektur layanan transaksi.", "Inventaris solusi keamanan dalam arsitektur"],
+    ["Siapkan usulan penerapan kontrol dengan pertimbangan manfaat, pendanaan dan pembagian peran yang diperlukan.", "Usulan penanganan risiko dengan dasar bisnis"],
+    ["Terjemahkan kebutuhan penanganan risiko menjadi masukan desain bagi aplikasi, integrasi mitra dan solusi keamanan.", "Kebutuhan keamanan untuk desain solusi"],
+    ["Laksanakan pembelajaran keamanan dan privasi yang relevan dengan data identitas, phishing dan penggunaan akses mitra.", "Materi dan bukti pelaksanaan pembelajaran"],
+    ["Hubungkan prosedur serta kontrol pencegahan, deteksi dan respons agar kejadian dari aplikasi maupun vendor ditangani secara terpadu.", "Alur pengendalian dan respons keamanan terpadu"],
+    ["Tetapkan cara mengukur efektivitas praktik keamanan menggunakan definisi yang menghasilkan penilaian sebanding dan dapat diulang.", "Metode pengukuran efektivitas kontrol keamanan"]
+  ],
+  "APO13.03": [
+    ["Telaah efektivitas ISMS terhadap kebijakan, tujuan, praktik keamanan dan privasi yang berlaku pada layanan Delta.", "Hasil penelaahan efektivitas ISMS"],
+    ["Laksanakan audit ISMS dengan cakupan dan pengujian yang sesuai risiko layanan transaksi.", "Hasil audit ISMS dan temuan yang didukung bukti"],
+    ["Lakukan tinjauan manajemen untuk menilai kecukupan cakupan ISMS dan mengenali perbaikan proses yang diperlukan.", "Hasil tinjauan manajemen atas ISMS"],
+    ["Catat tindakan serta kejadian yang dapat mengubah efektivitas ISMS, termasuk perubahan vendor atau integrasi.", "Register perubahan dan kejadian yang memengaruhi ISMS"],
+    ["Gunakan hasil pemantauan dan penelaahan untuk memperbarui dokumen penanganan serta perlindungan informasi.", "Pembaruan dokumen keamanan berdasarkan temuan"]
+  ],
+  "DSS04.01": [
+    ["Identifikasi proses transaksi internal dan layanan alih daya yang kritis atau wajib tersedia karena kewajiban kontrak.", "Daftar proses kritis dan dasar penetapannya"],
+    ["Identifikasi pihak yang perlu menyepakati kebijakan dan cakupan kontinuitas beserta peran pengambilan keputusannya.", "Daftar pihak terkait dan perannya dalam kontinuitas"],
+    ["Dokumentasikan tujuan minimum serta cakupan ketahanan yang disepakati dengan memperhatikan kebutuhan bisnis.", "Kebijakan, tujuan dan cakupan kontinuitas"],
+    ["Petakan proses pendukung, data dan layanan TI yang diperlukan tiap proses kritis agar pemulihan tidak terbatas pada satu basis data.", "Peta dependensi proses dan layanan pendukung"]
+  ],
+  "DSS04.02": [
+    ["Susun skenario gangguan material seperti hilangnya akses cloud, kegagalan integrasi atau ketidaktersediaan fasilitas pendukung.", "Daftar skenario gangguan layanan"],
+    ["Analisis dampak terhentinya proses transaksi dari waktu ke waktu, termasuk pengaruhnya pada mitra dan kewajiban kontrak.", "Analisis dampak bisnis berdasarkan lama gangguan"],
+    ["Tentukan kebutuhan pemulihan proses dan TI berdasarkan batas gangguan yang dapat diterima; usulan angkanya harus memiliki dasar bisnis.", "Kebutuhan pemulihan dan dasar penetapannya"],
+    ["Tetapkan kondisi yang memicu aktivasi kontinuitas dan kewenangan untuk mengambil keputusan aktivasi tersebut.", "Kriteria serta kewenangan aktivasi kontinuitas"],
+    ["Nilai kemungkinan ancaman terhadap kontinuitas dan tentukan langkah pencegahan serta penguatan ketahanan yang relevan.", "Penilaian ancaman kontinuitas dan pilihan pengurangan dampak"],
+    ["Bandingkan opsi bisnis dan teknis untuk memenuhi kebutuhan kontinuitas, termasuk alternatif pemrosesan dan pemulihan pemasok.", "Perbandingan opsi kontinuitas"],
+    ["Uraikan kebutuhan sumber daya serta biaya setiap opsi sebagai dasar rekomendasi strategi kontinuitas.", "Perbandingan kebutuhan, biaya dan rekomendasi opsi"],
+    ["Ajukan opsi yang dipilih untuk memperoleh persetujuan bisnis dari manajemen eksekutif.", "Keputusan persetujuan strategi kontinuitas"]
+  ],
+  "DSS04.03": [
+    ["Dokumentasikan tindakan, komunikasi dan pembagian peran saat layanan transaksi mengalami gangguan.", "Prosedur respons gangguan dan komunikasi"],
+    ["Periksa efektivitas kontinuitas pemasok aplikasi serta cloud dan minta bukti assurance yang diperlukan.", "Bukti kesiapan serta kesenjangan kontinuitas pemasok"],
+    ["Tentukan kondisi pemulihan dan langkah rekonsiliasi agar transaksi dapat dilanjutkan tanpa kehilangan integritas informasi.", "Prosedur pemulihan dan rekonsiliasi transaksi"],
+    ["Susun serta pelihara BCP dan DRP yang mencakup proses kritis, pengaturan sementara dan keterkaitan dengan pemasok.", "BCP/DRP operasional yang terintegrasi"],
+    ["Dokumentasikan kebutuhan personel, fasilitas dan infrastruktur untuk menjalankan kontinuitas serta pemulihan.", "Daftar kebutuhan pendukung pemulihan"],
+    ["Tentukan kebutuhan cadangan data, berkas rencana dan dokumen kerja beserta perlindungan serta penyimpanan di lokasi lain.", "Kebutuhan pencadangan untuk mendukung kontinuitas"],
+    ["Identifikasi kompetensi yang diperlukan untuk menjalankan prosedur pemulihan transaksi dan komunikasi gangguan.", "Daftar kompetensi pelaksanaan kontinuitas"],
+    ["Sediakan dokumen pemulihan hanya bagi pihak berwenang melalui cara yang tetap dapat diakses saat terjadi bencana.", "Pengaturan distribusi aman dan akses dokumen darurat"]
+  ],
+  "DSS04.04": [
+    ["Tentukan tujuan pengujian yang memeriksa kecukupan aspek bisnis, teknis, logistik, administrasi dan prosedur BCP/DRP.", "Tujuan dan cakupan pengujian kontinuitas"],
+    ["Sepakati skenario latihan realistis dengan pihak terkait, termasuk pengelolaan data dan upaya mengurangi gangguan layanan nyata.", "Skenario latihan yang disepakati"],
+    ["Tetapkan pembagian peran untuk melaksanakan latihan dan pengujian pemulihan transaksi.", "Pengaturan peran latihan kontinuitas"],
+    ["Susun jadwal latihan dan pengujian sesuai ketentuan dalam BCP/DRP.", "Jadwal latihan dan pengujian yang sesuai BCP/DRP"],
+    ["Telaah pencapaian dan kendala setelah latihan untuk membandingkan hasil dengan tujuan pengujiannya.", "Hasil pembahasan dan analisis pascalatihan"],
+    ["Rumuskan perbaikan BCP/DRP berdasarkan hasil penelaahan latihan.", "Rekomendasi perbaikan berdasarkan hasil pengujian"]
+  ],
+  "DSS04.05": [
+    ["Telaah kesesuaian dokumen dan kemampuan kontinuitas dengan asumsi serta sasaran bisnis Delta.", "Hasil penelaahan asumsi dan kecukupan kontinuitas"],
+    ["Periksa dampak perubahan organisasi, proses, outsourcing dan teknologi terhadap BCP/DRP.", "Analisis dampak perubahan terhadap kontinuitas"],
+    ["Tentukan apakah perubahan tersebut mengharuskan pembaruan analisis dampak bisnis.", "Keputusan kebutuhan pembaruan BIA dan alasannya"],
+    ["Usulkan perubahan kebijakan, prosedur dan dukungan pemulihan melalui mekanisme persetujuan serta pengelolaan perubahan yang berlaku.", "Usulan perubahan kontinuitas yang dapat ditelusuri"]
+  ],
+  "DSS04.06": [
+    ["Berikan pemahaman BCP/DRP kepada pihak yang terkait dengan layanan transaksi dan integrasi mitra.", "Materi dan bukti pembelajaran BCP/DRP"],
+    ["Tetapkan kebutuhan pembelajaran untuk perencanaan kontinuitas, analisis dampak, komunikasi serta respons insiden dan cara penyampaiannya.", "Kebutuhan dan pengaturan pembelajaran kontinuitas"],
+    ["Kembangkan kompetensi melalui latihan praktis yang mencakup pelaksanaan pemulihan layanan.", "Bukti latihan praktis dan kompetensi yang dilatih"],
+    ["Gunakan hasil latihan untuk menilai kesenjangan keterampilan dan kebutuhan penguatan kompetensi.", "Penilaian kesenjangan kompetensi kontinuitas"]
+  ],
+  "DSS04.07": [
+    ["Cadangkan aplikasi, transaksi, dokumen dan data kerja sesuai kebutuhan bisnis; tentukan metode, frekuensi, media, log serta perlindungannya.", "Pengaturan pencadangan dan catatan hasil pelaksanaan"],
+    ["Tetapkan kebutuhan penyimpanan cadangan di lokasi utama dan lokasi lain beserta keterjangkauan akses saat gangguan.", "Persyaratan lokasi dan akses cadangan"],
+    ["Uji keterbacaan serta pemulihan cadangan dan perbarui media atau data arsip yang memerlukannya.", "Bukti pengujian serta pembaruan cadangan"],
+    ["Pastikan data dan sistem di pemasok terlindungi oleh cadangan yang memadai; kaji kebutuhan pengembalian salinan atau pengaturan escrow.", "Bukti perlindungan cadangan yang dikelola pemasok"]
+  ],
+  "DSS04.08": [
+    ["Periksa apakah pemulihan layanan setelah gangguan mengikuti BCP/DRP yang didokumentasikan.", "Hasil pemeriksaan kepatuhan pelaksanaan pemulihan"],
+    ["Nilai efektivitas rencana, kemampuan, peran, kompetensi, teknologi dan koordinasi yang digunakan selama pemulihan.", "Analisis efektivitas pemulihan secara menyeluruh"],
+    ["Identifikasi kelemahan pemulihan dan ajukan perbaikan melalui persetujuan manajemen serta pengendalian perubahan.", "Rekomendasi dan persetujuan perbaikan pascapemulihan"]
+  ],
+  "DSS05.01": [
+    ["Inventarisasi fasilitas pemrosesan dan aktifkan proteksi malware dengan pembaruan definisi; catat perangkat yang belum tercakup.", "Daftar cakupan serta status proteksi malware"],
+    ["Terapkan penyaringan email dan unduhan lalu uji dengan skenario aman tanpa menghambat penggunaan bisnis yang sah.", "Konfigurasi penyaringan dan bukti pengujian"],
+    ["Komunikasikan pencegahan, pelaporan email mencurigakan dan larangan perangkat lunak tanpa persetujuan melalui pembelajaran yang relevan.", "Prosedur serta bukti pembelajaran pencegahan malware"],
+    ["Pusatkan distribusi versi dan patch proteksi melalui pengelolaan konfigurasi serta perubahan.", "Catatan versi, persetujuan dan distribusi proteksi"],
+    ["Telaah informasi ancaman dan advisori pemasok untuk menentukan relevansi serta tindakan pada lingkungan Delta.", "Register advisori dan hasil penilaian relevansi"]
+  ],
+  "DSS05.02": [
+    ["Batasi akses jaringan perusahaan pada perangkat yang disetujui dan terapkan autentikasi perangkat sesuai kebutuhan.", "Daftar perangkat berizin dan konfigurasi autentikasi"],
+    ["Terapkan firewall serta mekanisme deteksi untuk mengendalikan lalu lintas masuk dan keluar layanan transaksi.", "Aturan penyaringan jaringan dan bukti pengujiannya"],
+    ["Gunakan protokol keamanan yang disetujui pada koneksi aplikasi, vendor dan cloud.", "Standar protokol koneksi dan bukti penerapan"],
+    ["Terapkan konfigurasi aman pada perangkat jaringan dan periksa penyimpangannya.", "Baseline serta hasil pemeriksaan konfigurasi jaringan"],
+    ["Lindungi data yang dikirim melalui jaringan dengan enkripsi sesuai klasifikasi informasi.", "Pemetaan klasifikasi data dan perlindungan transmisinya"],
+    ["Susun kebijakan konektivitas berdasarkan risiko dan kebutuhan layanan, termasuk koneksi mitra serta akses jarak jauh.", "Kebijakan keamanan konektivitas"],
+    ["Tetapkan mekanisme tepercaya untuk pertukaran informasi dengan mitra, termasuk verifikasi asal dan integritas data.", "Mekanisme pertukaran informasi tepercaya"],
+    ["Lakukan pengujian penetrasi jaringan dengan cakupan serta otorisasi yang sesuai dan catat kelemahannya.", "Hasil pengujian penetrasi perlindungan jaringan"],
+    ["Uji keamanan sistem pendukung transaksi untuk menilai kecukupan perlindungannya, bukan hanya koneksi jaringannya.", "Hasil pengujian keamanan sistem"]
+  ],
+  "DSS05.03": [
+    ["Terapkan baseline konfigurasi aman pada sistem operasi perangkat kerja Delta.", "Baseline serta hasil pemeriksaan sistem operasi"],
+    ["Batasi perubahan dan fungsi perangkat yang tidak diperlukan untuk pekerjaan melalui mekanisme lockdown.", "Pengaturan pembatasan fungsi perangkat"],
+    ["Kendalikan akses jarak jauh serta perangkat bergerak yang mengakses layanan perusahaan.", "Pengaturan dan bukti pengendalian akses jarak jauh"],
+    ["Tetapkan konfigurasi jaringan perangkat kerja yang aman dan periksa penerapannya.", "Konfigurasi jaringan endpoint yang terkendali"],
+    ["Aktifkan penyaringan lalu lintas pada perangkat kerja sesuai kebutuhan akses yang disetujui.", "Aturan penyaringan lalu lintas endpoint"],
+    ["Lindungi integritas sistem endpoint dari perubahan tanpa izin dan periksa keutuhan konfigurasi penting.", "Pengaturan serta hasil pemeriksaan integritas sistem"],
+    ["Terapkan perlindungan fisik perangkat kerja untuk mengurangi kehilangan atau penggunaan tanpa izin.", "Pengaturan perlindungan fisik endpoint"],
+    ["Hapus data dan lepaskan perangkat secara aman sebelum digunakan ulang atau dikeluarkan dari perusahaan.", "Bukti sanitasi data dan pelepasan perangkat"],
+    ["Terapkan pengaturan email serta browser yang mengurangi akses berbahaya, termasuk pada perangkat bergerak.", "Konfigurasi perlindungan email dan browser"],
+    ["Enkripsi informasi tersimpan pada perangkat sesuai klasifikasi dan kebutuhan pemulihannya.", "Pemetaan dan bukti enkripsi data tersimpan"]
+  ],
+  "DSS05.04": [
+    ["Petakan hak akses layanan transaksi ke fungsi bisnis berdasarkan least privilege dan kebutuhan informasi.", "Matriks hak akses berbasis fungsi bisnis"],
+    ["Lakukan pembuatan, perubahan dan penghapusan hak akses hanya berdasarkan permintaan yang terdokumentasi serta disetujui.", "Catatan perubahan akses dan dasar persetujuannya"],
+    ["Pisahkan dan batasi akun istimewa serta pastikan seluruh aktivitasnya dapat dipantau.", "Daftar akun istimewa dan catatan aktivitasnya"],
+    ["Definisikan peran pemrosesan informasi secara konsisten bersama unit bisnis, termasuk peran di dalam aplikasi.", "Katalog peran pemrosesan informasi"],
+    ["Terapkan autentikasi sesuai peran atau aturan bisnis dan periksa pengelolaannya pada aplikasi yang digunakan.", "Pengaturan serta bukti pengendalian autentikasi"],
+    ["Pastikan identitas dan aktivitas pengguna internal, eksternal maupun sementara dapat dibedakan secara unik.", "Pemetaan identitas unik dan aktivitas pengguna"],
+    ["Sediakan jejak akses sesuai sensitivitas informasi dan kebutuhan kepatuhan yang relevan.", "Jejak audit akses informasi yang dapat ditelusuri"],
+    ["Telaah seluruh akun serta hak istimewanya untuk menemukan akses yang sudah tidak diperlukan atau tidak sesuai.", "Hasil penelaahan akun dan koreksi hak akses"]
+  ],
+  "DSS05.05": [
+    ["Catat serta pantau pintu masuk fasilitas TI dan registrasikan pengunjung, termasuk petugas vendor.", "Log akses fasilitas dan registrasi pengunjung"],
+    ["Pastikan personel menggunakan identitas yang telah disetujui selama berada di area perusahaan.", "Ketentuan dan bukti pemeriksaan identitas personel"],
+    ["Dampingi pengunjung selama berada di area fasilitas perusahaan.", "Catatan kunjungan dan pengaturan pendampingan"],
+    ["Batasi dan pantau akses ke area TI sensitif melalui pengamanan perimeter serta pintu akses.", "Pengaturan perimeter dan pemantauan area sensitif"],
+    ["Kelola permintaan akses fasilitas komputasi berdasarkan kewenangan dan persetujuan yang sah.", "Permintaan akses fasilitas beserta persetujuannya"],
+    ["Selaraskan profil akses fasilitas dengan fungsi serta kebutuhan pekerjaan yang masih berlaku.", "Profil akses fisik yang ditelaah kesesuaiannya"],
+    ["Berikan pemahaman keamanan fisik kepada personel yang berinteraksi dengan aset TI.", "Materi serta bukti pembelajaran keamanan fisik"]
+  ],
+  "DSS05.06": [
+    ["Atur penerimaan, penggunaan, pemindahan dan pemusnahan dokumen sensitif serta perangkat output, termasuk saat dibawa keluar perusahaan.", "Prosedur pengelolaan dokumen dan perangkat output"],
+    ["Lindungi informasi sensitif yang disimpan secara elektronik dengan pengendalian kriptografi yang sesuai.", "Pengaturan perlindungan kriptografi informasi sensitif"],
+    ["Batasi akses dokumen sensitif dan perangkat output sesuai kebutuhan kerja serta prinsip least privilege.", "Matriks hak akses dokumen dan perangkat output"],
+    ["Inventarisasi dokumen sensitif serta perangkat output dan cocokkan catatannya dengan kondisi aktual.", "Inventaris dan hasil rekonsiliasi dokumen/perangkat"],
+    ["Amankan penyimpanan serta penanganan fisik dokumen sensitif agar tidak dibaca atau diambil tanpa izin.", "Pengaturan perlindungan fisik dokumen sensitif"]
+  ],
+  "DSS05.07": [
+    ["Gunakan alat dan layanan yang didukung untuk menemukan kerentanan pada aplikasi, jaringan dan aset layanan transaksi.", "Daftar kerentanan dengan bukti hasil pemeriksaan"],
+    ["Jelaskan skenario risiko keamanan beserta kemungkinan dan dampaknya agar staf dapat mengenali gejala yang relevan.", "Skenario risiko keamanan yang dikomunikasikan"],
+    ["Telaah log kejadian untuk menemukan indikasi insiden pada layanan transaksi dan akses mitra.", "Hasil penelaahan log serta indikasi yang ditindaklanjuti"],
+    ["Buat tiket insiden keamanan ketika pemantauan menemukan indikasi yang memerlukan penanganan.", "Tiket insiden yang terhubung ke bukti pemantauan"],
+    ["Catat kejadian keamanan dan lindungi rekamannya sesuai kebutuhan retensi yang berlaku.", "Rekaman kejadian keamanan dan pengaturan retensinya"]
+  ]
+}

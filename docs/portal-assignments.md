@@ -35,7 +35,9 @@ node scripts/generators/build-governance-assignment-guide.mjs
 python scripts/generators/build-governance-assignment-example.py
 ```
 
-Generator PDF membutuhkan ReportLab, PyMuPDF, font Calibri Windows, dan PDF COBIT sumber pada repository portal. Contoh 13 halaman menggunakan organisasi ilustrasi keenam, identitas kelompok, lima screenshot practice asli, seluruh 31 activities terpilih, serta to-do dan penjelasan kontekstual. Angka importance dilabeli ilustratif. Tidak ada lampiran/bukti toolkit pada PDF; kelompok mengunggah workbook Excel sendiri secara terpisah.
+Generator PDF membutuhkan ReportLab, PyMuPDF, font Calibri Windows, PDF COBIT sumber, dan core model explorer pada repository portal. Contoh 56 halaman menggunakan organisasi ilustrasi keenam, seluruh 27 practice/161 activities dari EDM03, APO12, APO13, DSS04 dan DSS05, cuplikan practice asli (termasuk halaman lanjutan), tabel to-do kontekstual, serta penjelasan keseluruhan. Tabel hanya berisi nomor activity, pekerjaan dan output/bukti selesai yang diharapkan. Tidak ada kolom penanggung jawab/waktu atau bagian rencana implementasi/evaluasi. Angka importance dilabeli ilustratif. Bukti toolkit tetap berupa workbook Excel terpisah.
+
+Data pekerjaan contoh berada di `scripts/generators/governance-assignment-actions.json`. Generator memeriksa kecocokan hash PDF sumber, daftar seluruh practice, jumlah activities per practice, dan nomor activity yang terlihat pada setiap cuplikan. `python tests/unit/test-governance-assignment-materials.py` memeriksa 27 practice/161 pekerjaan dan output dalam PDF, batas halaman, serta kesesuaian instruksi HTML. Jumlah practice/activities tugas mahasiswa mengikuti lima objective mereka sendiri, bukan harus sama dengan contoh.
 
 Untuk memperbarui narasi, edit source lokal, lalu buat SQL dengan `python scripts/operations/seed-portal-assignment-cases.py`. Review `tmp/portal-assignments/seed-cases.sql` sebelum diterapkan melalui CLI. Script seed menerbitkan tugas; alokasi yang sudah ada tidak diubah. Backup source lokal secara terpisah karena tidak ikut clone Git.
 

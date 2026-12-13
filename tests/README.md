@@ -9,6 +9,7 @@ Jalankan perintah dari root `supa/`. Pemisahan folder membedakan pengujian lokal
 | `npm run test:browser` / `tests/browser/` | Edge headless di Windows, `playwright-core`, dan repository tetangga `../Audit SI`. Pengujian portal memakai mock Supabase. Screenshot masuk `tmp/`. |
 | `node tests/browser/test-cisa-browser.cjs` | Pengujian worksheet offline; memerlukan kunci lokal dan Edge. |
 | `npm run test:assignments` | Validasi file/deadline dan browser menu Tugas portal menggunakan mock. Memerlukan repository sibling `Audit SI` dan Edge. |
+| `python tests/unit/test-governance-assignment-materials.py` | Memeriksa kelengkapan seluruh practice/activities contoh PDF dan kesesuaian instruksi HTML; membutuhkan PyMuPDF dan repository portal. |
 | `tests/data/verify-audit-incident-lab.py` | Validator dataset lama berbasis SQLite. Tidak terhubung MySQL; format dump MySQL saat ini dapat memerlukan konversi sebelum bisa dimuat. |
 | `tests/integration/` | Menggunakan Supabase sungguhan. Sebagian membuat akun/whitelist, mengubah bintang, atau submission. Tidak dijalankan oleh `npm test` maupun perapihan repository. Baca script dan pilih proyek pengujian sebelum menjalankan. |
 

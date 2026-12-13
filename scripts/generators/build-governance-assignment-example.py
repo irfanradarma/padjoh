@@ -1,8 +1,11 @@
-"""Build and render the public example PDF from the repository-owned COBIT PDF.
-No student context or submission is read. Output uses a separate illustrative case.
+"""Build a complete five-objective example from the repository-owned COBIT source.
+Every practice/activity is covered; no owner/time columns or implementation appendix.
 """
 from pathlib import Path
 from html import escape
+import hashlib
+import json
+import re
 import fitz
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, Image
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -12,130 +15,125 @@ from reportlab.pdfbase.ttfonts import TTFont
 
 ROOT=Path(__file__).resolve().parents[2]
 PORTAL=ROOT.parent/'Audit SI'
-WORK=ROOT/'tmp/portal-assignments/pdf-teams'
+WORK=ROOT/'tmp/portal-assignments/pdf-full-practices'
 OUT=PORTAL/'Externals/assignments/contoh-laporan-it-governance.pdf'
-WORK.mkdir(parents=True,exist_ok=True);OUT.parent.mkdir(parents=True,exist_ok=True)
+WORK.mkdir(parents=True,exist_ok=True)
+OUT.parent.mkdir(parents=True,exist_ok=True)
+source_path=PORTAL/'Externals/COBIT_2019_Framework_Governance.pdf'
+html=(PORTAL/'Externals/cobit-2019-core-model-explorer.html').read_text(encoding='utf-8')
+model=json.JSONDecoder().raw_decode(html.split('const COBIT=',1)[1])[0]
+assert hashlib.sha256(source_path.read_bytes()).hexdigest()==model['sourceSha256']
+codes=['EDM03','APO12','APO13','DSS04','DSS05']
+objectives=[next(o for o in model['objectives'] if o['id']==code) for code in codes]
+actions=json.loads(Path(__file__).with_name('governance-assignment-actions.json').read_text(encoding='utf-8'))
+practices=[p for o in objectives for p in o['practices']]
+assert set(actions)=={p['id'] for p in practices}
+assert len(practices)==27 and sum(len(p['activities']) for p in practices)==161
+for practice in practices:
+    assert len(actions[practice['id']])==len(practice['activities']),practice['id']
+    assert [a['number'] for a in practice['activities']]==list(range(1,len(practice['activities'])+1))
+    assert all(len(row)==2 and all(row) for row in actions[practice['id']])
+
 pdfmetrics.registerFont(TTFont('Body','C:/Windows/Fonts/calibri.ttf'))
 pdfmetrics.registerFont(TTFont('BodyBold','C:/Windows/Fonts/calibrib.ttf'))
 pdfmetrics.registerFontFamily('Body',normal='Body',bold='BodyBold',italic='Body',boldItalic='BodyBold')
 styles=getSampleStyleSheet()
-styles.add(ParagraphStyle(name='TitleX',fontName='BodyBold',fontSize=27,leading=31,textColor=colors.HexColor('#243d35'),spaceAfter=16))
-styles.add(ParagraphStyle(name='H1X',fontName='BodyBold',fontSize=19,leading=23,spaceAfter=12,textColor=colors.HexColor('#243d35')))
-styles.add(ParagraphStyle(name='H2X',fontName='BodyBold',fontSize=12,leading=16,spaceBefore=12,spaceAfter=7))
-styles.add(ParagraphStyle(name='BodyX',fontName='Body',fontSize=10.4,leading=15,spaceAfter=10))
-styles.add(ParagraphStyle(name='SmallX',fontName='Body',fontSize=8.5,leading=11.5,spaceAfter=7))
-styles.add(ParagraphStyle(name='CellX',fontName='Body',fontSize=8.5,leading=11.3))
+for name,font,size,leading,color in [('TitleX','BodyBold',26,30,'#243d35'),('H1X','BodyBold',19,23,'#243d35'),('H2X','BodyBold',12,16,'#243d35'),('BodyX','Body',10.4,15,'#243d35'),('SmallX','Body',8.5,11.5,'#5b6d65'),('CellX','Body',9.5,13,'#243d35')]:
+    styles.add(ParagraphStyle(name=name,fontName=font,fontSize=size,leading=leading,textColor=colors.HexColor(color),spaceAfter=10 if name!='CellX' else 0))
 story=[]
-def p(text,style='BodyX'):return Paragraph(text,styles[style])
-def add(text,style='BodyX'):story.append(p(text,style))
+def paragraph(text,style='BodyX'):return Paragraph(text,styles[style])
+def add(text,style='BodyX'):story.append(paragraph(text,style))
 def table(headers,rows,widths):
-    values=[[p(escape(str(v)),'CellX') for v in row] for row in [headers]+rows]
-    t=Table(values,colWidths=widths,repeatRows=1,hAlign='LEFT')
+    data=[[paragraph(escape(str(v)),'CellX') for v in row] for row in [headers]+rows]
+    t=Table(data,colWidths=widths,repeatRows=1,hAlign='LEFT')
     t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e9eee9')),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,0),.7,colors.HexColor('#59766b')),('LINEBELOW',(0,1),(-1,-1),.3,colors.HexColor('#d9dfd9')),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),8),('BOTTOMPADDING',(0,0),(-1,-1),8)]))
-    story.append(t);story.append(Spacer(1,12))
+    story.extend([t,Spacer(1,12)])
 
-items=[
-('EDM03','Ensured Risk Optimization',90,'EDM03.01','Evaluate risk management.',40,
- 'Pimpinan perlu menentukan batas risiko yang dipakai bersama sebelum meminta TI memperbaiki banyak kontrol. Practice ini dipilih karena keputusan menerima risiko selama ini belum memiliki ambang yang disetujui dewan.',[
- ('1','Petakan ketergantungan layanan transaksi pada aplikasi, vendor, data identitas, dan tenaga kunci; diskusikan dampak bisnisnya.','Direktur operasional + kepala TI','Peta konteks dan risiko utama yang disetujui pemilik layanan','Minggu 1'),
- ('2','Lokakarya dewan untuk menetapkan risk appetite terkait integritas transaksi, data pelanggan, dan ketersediaan layanan; pisahkan target ideal dari batas penerimaan risiko.','Dewan/direksi','Pernyataan appetite dengan dasar sasaran layanan','Minggu 2'),
- ('3','Turunkan appetite menjadi toleransi dan aturan eskalasi; angka awal disusun sebagai usulan untuk dibahas, bukan dianggap sudah ditetapkan kasus.','Direksi + pemilik risiko','Matriks toleransi dan jalur persetujuan pengecualian','Minggu 2'),
- ('4','Bandingkan appetite dengan kapasitas keuangan, kewajiban kontrak, dan strategi risiko perusahaan; revisi bila perusahaan tidak mampu menanggung dampaknya.','Direksi + keuangan','Analisis keselarasan dan catatan keputusan','Minggu 3'),
- ('5','Wajibkan analisis risiko sebelum keputusan integrasi mitra dan perubahan layanan material; tetapkan kriteria kapan dewan harus menilai usulnya.','Direksi + komite investasi','Kriteria keputusan dan formulir evaluasi risiko','Minggu 3-4'),
- ('6','Tinjau apakah kegiatan pengelolaan risiko serta pengecualiannya selaras dengan kapasitas kerugian dan toleransi pimpinan.','Dewan/komite risiko','Notulen evaluasi dan arahan koreksi','Bulanan'),
- ('7','Tentukan kompetensi pengawasan risiko TI yang diperlukan; sediakan pelatihan dan dukungan spesialis bila tim internal belum memadai.','Direksi + SDM','Matriks kompetensi dan rencana pengembangan','Bulan 2')]),
-('APO12','Managed Risk',85,'APO12.01','Collect data.',130,
- 'Appetite tidak dapat diterapkan konsisten jika informasi kejadian tersebar. Practice pengumpulan data menjadi fondasi untuk analisis risiko dan pelaporan; practice APO12 lainnya tetap diperlukan pada tahap berikutnya, bukan dinyatakan sudah selesai oleh tabel ini.',[
- ('1','Tetapkan cara mencatat, mengelompokkan, dan menelaah kejadian transaksi, akses, dan gangguan dengan satu metode.','Manajer risiko + TI','Prosedur dan format repositori risiko','Minggu 1-2'),
- ('2','Kumpulkan fakta lingkungan internal dan eksternal: layanan kritis, kontrak, dependensi vendor, volume, serta perubahan bisnis.','Analis risiko + pemilik layanan','Daftar konteks dengan sumber dan tanggal validasi','Minggu 2'),
- ('3','Sepakati taksonomi kejadian dan kategori dampak/kemungkinan agar insiden yang sama tidak diberi arti berbeda antar unit.','Manajer risiko + operasional','Taksonomi beserta contoh klasifikasi','Minggu 2-3'),
- ('4','Gabungkan data gangguan dan hasil investigasi dalam repositori; tandai dampak nyata, perkiraan, dan data yang belum tersedia.','Service desk + risiko','Register kejadian dengan bukti pendukung','Minggu 3-4'),
- ('5','Telaah informasi kerugian dan ancaman dari sumber industri yang kredibel; beri penilaian kesesuaian sebelum menggunakannya sebagai pembanding.','Analis risiko','Daftar sumber eksternal dan analisis relevansi','Bulanan'),
- ('6','Kelompokkan kejadian sejenis dan identifikasi faktor yang berulang, misalnya perubahan terburu-buru atau akses vendor.','Risiko + pemilik proses','Analisis faktor penyebab lintas kejadian','Bulan 2'),
- ('7','Uji kondisi yang ada atau tidak ada saat kejadian; bedakan korelasi dari dugaan sebab yang belum dibuktikan.','Risiko + problem manager','Lembar analisis kondisi dan bukti verifikasi','Bulan 2'),
- ('8','Jadwalkan analisis tren kejadian serta faktor baru; gunakan hasilnya untuk memperbarui daftar risiko dan kebutuhan kajian lanjutan.','Manajer risiko','Laporan tren dan isu risiko yang dieskalasi','Bulanan')]),
-('APO13','Managed Security',80,'APO13.01','Establish and maintain an information security management system (ISMS).',138,
- 'Kontrol akses dan perlindungan informasi membutuhkan kerangka tanggung jawab lintas fungsi, bukan hanya pemasangan perangkat. Cakupan awal ISMS diarahkan pada layanan transaksi dan data pendukung yang paling kritis.',[
- ('1','Tentukan batas ISMS yang mencakup aplikasi transaksi, data identitas, integrasi, vendor, dan lokasi pendukung; beri alasan bila ada pengecualian.','Manajer keamanan + pemilik layanan','Pernyataan ruang lingkup dan justifikasi pengecualian','Minggu 2-3'),
- ('2','Rancang ISMS berdasarkan kebijakan perusahaan, tujuan layanan, kewajiban kontrak, dan profil risiko yang mulai dihimpun.','Manajer keamanan','Rancangan kerangka ISMS yang sesuai konteks','Minggu 3-4'),
- ('3','Selaraskan ISMS dengan tata kelola risiko dan keamanan perusahaan agar tidak muncul dua jalur persetujuan yang bertentangan.','Keamanan + risiko + operasional','Pemetaan integrasi proses dan keputusan','Minggu 4'),
- ('4','Ajukan pengesahan pelaksanaan, pendanaan, serta mekanisme perubahan ISMS kepada manajemen berwenang.','Direksi','Dokumen otorisasi dan komitmen sumber daya','Bulan 2'),
- ('5','Susun dan pelihara statement of applicability dengan cakupan serta dasar penerapan pengendalian; rujuk penilaian risiko, bukan daftar centang semata.','Manajer keamanan','Statement of applicability terkendali versinya','Bulan 2'),
- ('6','Tetapkan dan komunikasikan peran keamanan, termasuk pemilik akses vendor, penanganan kejadian, dan persetujuan pengecualian.','Direksi + keamanan + SDM','Matriks tanggung jawab dan bukti sosialisasi','Bulan 2'),
- ('7','Komunikasikan cara kerja ISMS kepada staf dan mitra relevan; periksa apakah mereka memahami jalur pelaporan dan kewajibannya.','Keamanan + komunikasi internal','Materi, daftar peserta, dan pemeriksaan pemahaman','Bulan 2-3')]),
-('DSS04','Managed Continuity',75,'DSS04.01','Define the business continuity policy, objectives and scope.',249,
- 'Cadangan sukses belum membuktikan proses bisnis dapat pulih. Practice penetapan kebijakan dan cakupan dipilih sebagai langkah awal agar kebutuhan bisnis menjadi dasar rencana dan uji pemulihan berikutnya.',[
- ('1','Identifikasi proses transaksi, dukungan, dan layanan vendor yang kritis atau wajib tersedia karena kontrak/kewajiban yang berlaku.','Operasional + pemilik layanan','Daftar proses kritis dan dasar penetapannya','Minggu 1-2'),
- ('2','Tetapkan siapa yang menyepakati cakupan dan kebijakan kontinuitas, termasuk mitra operasional dan pejabat pemberi keputusan.','Direktur operasional','Daftar stakeholder dan peran pengambilan keputusan','Minggu 2'),
- ('3','Dokumentasikan tujuan minimum serta cakupan ketahanan bisnis yang disepakati; gunakan usulan ambang sebagai bahan keputusan, bukan mengarang target resmi.','Pimpinan + pemilik proses','Kebijakan kontinuitas dan tujuan yang disetujui','Minggu 3-4'),
- ('4','Petakan proses pendukung, data, SDM, dan layanan TI yang dibutuhkan oleh tiap proses kritis agar tidak hanya memulihkan satu basis data.','TI + operasional + vendor','Peta dependensi dan daftar layanan pendukung','Bulan 2')]),
-('DSS05','Managed Security Services',70,'DSS05.01','Protect against malicious software.',256,
- 'Percobaan phishing dan perangkat kerja yang belum terkelola memerlukan tindakan operasional sambil tata kelola keamanan dibenahi. Practice ini menangani malware; pengelolaan identitas dan akses adalah cakupan practice lain yang perlu dievaluasi, bukan otomatis tercakup di sini.',[
- ('1','Inventarisasi fasilitas pemrosesan dan aktifkan proteksi malware dengan pembaruan definisi; catat perangkat yang belum terjangkau beserta tindakan sementara.','Tim endpoint + vendor','Daftar cakupan dan dashboard pembaruan proteksi','Minggu 1-2'),
- ('2','Konfigurasikan penyaringan email dan unduhan untuk layanan yang relevan, uji dengan skenario aman, dan catat dampak pada pekerjaan sah.','Tim keamanan + penyedia email','Konfigurasi, hasil uji, dan daftar pengecualian','Minggu 2-3'),
- ('3','Sampaikan prosedur pencegahan dan pelaporan email/perangkat lunak mencurigakan; lakukan latihan berkala tanpa mempermalukan staf.','Keamanan + SDM','Materi, hasil latihan, dan tindak lanjut perbaikan','Bulan 1-2'),
- ('4','Pusatkan distribusi versi dan patch perangkat proteksi melalui pengelolaan konfigurasi serta perubahan agar pembaruan dapat ditelusuri.','TI operasi + change manager','Catatan versi, approval, dan bukti distribusi','Bulan 2'),
- ('5','Tinjau advisori pemasok dan ancaman baru secara berkala; dokumentasikan penilaian dampak serta keputusan tindakan pada lingkungan perusahaan.','Analis keamanan','Register advisori, asesmen relevansi, dan tindak lanjut','Mingguan')])
-]
-
+scores=[90,85,80,75,70]
+rationales={
+ 'EDM03':'Seluruh practice EDM03 mencakup penilaian, arahan dan pengawasan risiko. Delta membutuhkan ketiganya agar keputusan atas ketergantungan cloud, integritas transaksi dan penggunaan data mengikuti batas penerimaan risiko yang jelas.',
+ 'APO12':'Seluruh practice APO12 menghubungkan pengumpulan data, analisis, profil, komunikasi, portofolio tindakan dan respons risiko. Hubungan ini penting karena catatan kejadian Delta masih tersebar dan belum menjadi dasar keputusan yang konsisten.',
+ 'APO13':'Seluruh practice APO13 menghubungkan pembentukan ISMS, penanganan risiko keamanan/privasi, dan penelaahan efektivitasnya. Dengan demikian, perlindungan data identitas serta layanan mitra memiliki kerangka yang utuh, bukan kumpulan kontrol terpisah.',
+ 'DSS04':'Seluruh practice DSS04 menghubungkan kebijakan, ketahanan, respons, pengujian, pemeliharaan, pembelajaran, cadangan dan penelaahan pascapemulihan. Delta memerlukannya karena keberhasilan pencadangan saja belum membuktikan bahwa proses transaksi dapat dipulihkan.',
+ 'DSS05':'Seluruh practice DSS05 mencakup malware, jaringan, endpoint, identitas, akses fisik, dokumen sensitif dan pemantauan kerentanan/kejadian. Cakupan ini menutup jalur risiko yang berbeda pada layanan transaksi serta interaksi dengan mitra.'
+}
 add('CONTOH LAPORAN KELOMPOK','SmallX')
 add('Designing to-do-list for<br/>IT Governance Improvement','TitleX')
-add('<b>Kelompok:</b> 01 &nbsp; | &nbsp; <b>Kelas:</b> Kelas ilustrasi<br/><b>Anggota:</b> Mahasiswa Contoh A (0000000001), Mahasiswa Contoh B (0000000002)<br/><b>Organisasi:</b> PT Delta Transaksi (ilustrasi keenam)')
+add('<b>Kelompok:</b> 01 | <b>Kelas:</b> Kelas ilustrasi<br/><b>Anggota:</b> Mahasiswa Contoh A (0000000001), Mahasiswa Contoh B (0000000002)<br/><b>Organisasi:</b> PT Delta Transaksi (ilustrasi keenam)')
 add('1. Lima objective prioritas','H1X')
-table(['Peringkat','Objective COBIT 2019','Importance*'],[[i+1,code+' - '+name,score] for i,(code,name,score,*_) in enumerate(items)],[53,371,87])
-add('<b>*Seluruh angka importance dalam contoh ini merupakan ilustrasi format, bukan keluaran Excel yang sudah dihitung.</b> Pada laporan Anda, gunakan lima hasil akhir toolkit kelompok, unggah Excel toolkit secara terpisah, dan jelaskan bila ada nilai seri. Bukti toolkit tidak perlu dilampirkan pada PDF. Importance menunjukkan prioritas relatif, bukan nilai maturity/capability.','SmallX')
+table(['Peringkat','Objective COBIT 2019','Importance*'],[[i+1,o['id']+' - '+o['name'],scores[i]] for i,o in enumerate(objectives)],[53,371,87])
+add('<b>*Angka importance hanya ilustrasi format.</b> Kelompok wajib memakai hasil toolkit sendiri dan mengunggah workbook Excel secara terpisah. Bukti toolkit tidak perlu dilampirkan dalam PDF. Importance bukan nilai maturity/capability.','SmallX')
 add('Konteks organisasi ilustrasi','H2X')
-add('PT Delta Transaksi melayani integrasi transaksi digital untuk mitra usaha dengan 180 pegawai. Layanan inti berjalan sepanjang hari dan bergantung pada aplikasi vendor serta cloud. Direksi mengutamakan transaksi yang dapat dipercaya dan kesinambungan kontrak, sambil menambah mitra secara bertahap. Catatan kejadian masih tersebar, batas penerimaan risiko belum disepakati dewan, dan bukti pemulihan layanan belum mencakup seluruh dependensi. Data identitas mitra diproses organisasi. Percobaan phishing meningkat, tetapi tidak ada kebocoran yang telah terkonfirmasi. Perbaikan harus berjalan tanpa mengganti seluruh sistem dan dengan tim internal terbatas.')
-add('Kelima objective di atas dipakai sebagai contoh cara menulis laporan. Pemetaan perlu dibuktikan melalui input dan perhitungan toolkit; narasi singkat ini tidak membuktikan angka importance tertentu. Kasus ini tidak menggantikan varian organisasi kelompok Anda. Satu perwakilan mengunggah satu PDF laporan dan satu Excel toolkit; submission tersebut berlaku untuk seluruh anggota.','SmallX')
-source=fitz.open(PORTAL/'Externals/COBIT_2019_Framework_Governance.pdf')
-for index,(code,name,score,practice,practice_name,page_no,rationale,rows) in enumerate(items,1):
-    story.append(PageBreak())
-    add(f'2.{index} {code} - {name}','H1X')
-    add(f'<b>Practice yang dipilih:</b> {practice} {escape(practice_name)}')
-    add(rationale)
-    page=source[page_no]
-    hits=page.search_for(practice)
-    assert hits, practice
-    top=hits[0].y0-22
-    following=[r.y0 for r in page.search_for('Related Guidance') if r.y0>hits[0].y0]
-    bottom=min(following)-3 if following else max(r.y1 for r in page.search_for('Communicate the ISMS approach.'))+10
-    clip=fitz.Rect(28,max(20,top),page.rect.width-28,bottom)
-    screenshot=WORK/(practice+'.png')
-    page.get_pixmap(matrix=fitz.Matrix(2,2),clip=clip).save(screenshot)
-    width=511;height=clip.height*(width/clip.width)
-    if height>465:width*=465/height;height=465
-    story.append(Image(str(screenshot),width=width,height=height,hAlign='LEFT'))
-    story.append(Spacer(1,8))
-    add(f'Cuplikan sumber: ISACA, COBIT 2019 Framework: Governance and Management Objectives, halaman PDF {page_no+1}. Screenshot memuat practice dan seluruh activities yang digunakan. Hak cipta sumber tetap milik ISACA.','SmallX')
-    story.append(PageBreak())
-    add(f'To-do-list | {practice}','H1X')
-    add('Nomor activity merujuk pada cuplikan sumber di halaman sebelumnya. Seluruh activities practice terpilih dipetakan, sedangkan kalimat pekerjaan berikut merupakan penerapan pada organisasi ilustrasi.','SmallX')
-    table(['No.','Pekerjaan kontekstual','Penanggung jawab','Output / bukti selesai','Waktu'],rows,[39,194,86,127,65])
-    add('Batas cakupan: memilih satu practice per objective menunjukkan prioritas awal, bukan menyatakan objective tersebut sudah terpenuhi seluruhnya. Pada implementasi, kebutuhan practice lain dan ketergantungannya tetap perlu ditinjau.','SmallX')
+add('PT Delta Transaksi melayani integrasi transaksi digital untuk mitra usaha dengan 180 pegawai. Layanan inti berjalan sepanjang hari dan bergantung pada aplikasi vendor serta cloud. Direksi mengutamakan integritas transaksi dan kesinambungan kontrak sambil menambah mitra secara bertahap. Catatan kejadian masih tersebar, batas penerimaan risiko belum disepakati, dan bukti pemulihan belum mencakup seluruh dependensi. Organisasi memproses data identitas mitra. Percobaan phishing meningkat, tetapi tidak ada kebocoran yang terkonfirmasi.')
+add('Cakupan contoh: seluruh <b>27 practice dan 161 activities</b> dari lima objective di atas. Setiap activity dipetakan ke pekerjaan dalam konteks Delta dan output yang diharapkan. Nomor activity merujuk pada cuplikan COBIT.','SmallX')
+
+source=fitz.open(source_path)
+checks=[]
+all_practices=[p for o in model['objectives'] for p in o['practices']]
+def capture(practice,page_number):
+    page=source[page_number-1]
+    if page_number==practice['page']:
+        hits=page.search_for(practice['id'])
+        assert hits,(practice['id'],page_number)
+        headers=[r.y0 for label in ['Governance Practice','Management Practice'] for r in page.search_for(label) if 0<hits[0].y0-r.y0<30]
+        top=max(headers)-2 if headers else hits[0].y0-18
+    else:
+        top=page.search_for('A. Component: Process')[0].y0-3
+    stops=[r.y0-3 for label in ['Related Guidance','B. Component:'] for r in page.search_for(label) if r.y0>top+25]
+    for other in all_practices:
+        if other['id']==practice['id'] or other['page']!=page_number:continue
+        stops.extend(r.y0-22 for r in page.search_for(other['id']) if r.y0>top+25)
+    body=[b[3] for b in page.get_text('blocks') if b[6]==0 and b[0]>=28 and b[1]>=top and b[3]<page.rect.height-20 and b[4].strip()!=str(page_number)]
+    bottom=min(stops) if stops else max(body)+8
+    clip=fitz.Rect(28,max(25,top),584,bottom)
+    expected={a['number'] for a in practice['activities'] if a['page']==page_number}
+    actual={int(n) for n in re.findall(r'(?m)^\s*(\d+)\.\s',page.get_text(clip=clip))}
+    assert expected==actual,(practice['id'],page_number,expected,actual,tuple(clip),page.get_text(clip=clip)[:350])
+    checks.append({'practice':practice['id'],'sourcePage':page_number,'expectedActivities':sorted(expected),'visibleActivityNumbers':sorted(actual)})
+    image_path=WORK/f"{practice['id']}-{page_number}.png"
+    page.get_pixmap(matrix=fitz.Matrix(2,2),clip=clip).save(image_path)
+    width=511;height=clip.height*width/clip.width
+    if height>450:width*=450/height;height=450
+    return Image(str(image_path),width=width,height=height,hAlign='LEFT')
+
+for i,objective in enumerate(objectives,1):
+    for j,practice in enumerate(objective['practices'],1):
+        story.append(PageBreak())
+        add(f"2.{i} {objective['id']} - {escape(objective['name'])}",'H1X')
+        if j==1:add(rationales[objective['id']])
+        add(f"<b>{practice['id']} {escape(practice['name'])}</b>")
+        add(f"Practice {j} dari {len(objective['practices'])} | {len(practice['activities'])} activities | Cakupan wajib seluruh practice pada objective ini",'SmallX')
+        pages=sorted({practice['page']}|{a['page'] for a in practice['activities']})
+        for page_number in pages:
+            story.extend([capture(practice,page_number),Spacer(1,7)])
+            add(f'Cuplikan asli COBIT 2019: halaman PDF {page_number}.','SmallX')
+        story.append(PageBreak())
+        add(f"To-do-list | {practice['id']}",'H1X')
+        add(escape(practice['name']),'H2X')
+        add('Seluruh activities pada practice ini dipetakan di bawah. Kalimat pekerjaan merupakan penerapan pada organisasi ilustrasi; output menunjukkan bentuk hasil pekerjaan yang diharapkan.','SmallX')
+        table(['No. activity','Pekerjaan dalam konteks organisasi','Output / bukti selesai'],[[str(a['number']),*row] for a,row in zip(practice['activities'],actions[practice['id']])],[55,300,156])
 
 story.append(PageBreak())
-add('3. Mengapa prioritas ini diperlukan','H1X')
-add('Kelima objective membentuk rangkaian keputusan dan tindakan yang saling mendukung. EDM03 menempatkan pembahasan risiko pada tingkat pimpinan: organisasi perlu menyepakati dampak apa yang dapat diterima, batas toleransi, dan kapan keputusan harus dieskalasi. Hal ini penting karena ketergantungan layanan transaksi pada vendor dan cloud membuat keputusan menerima gangguan atau akses eksternal tidak layak diserahkan sepenuhnya kepada tim teknis. Arahan pimpinan menjadi dasar penilaian, bukan daftar masalah tanpa ambang keputusan.')
-add('APO12 kemudian menyediakan bahan untuk menjalankan arahan tersebut. Catatan kejadian yang tersebar perlu dihimpun menggunakan definisi konsisten agar pimpinan dapat membedakan pola nyata, informasi yang belum lengkap, dan dugaan sebab. Practice pengumpulan data tidak serta-merta menyelesaikan analisis maupun respons risiko; ia membuat tahap-tahap tersebut dapat dilakukan dengan bukti yang lebih baik. Temuan baru dari pengumpulan data juga dapat mengubah penilaian awal yang digunakan pada toolkit.')
-add('APO13 menghubungkan kebutuhan perlindungan data dengan cara kerja organisasi. Kerangka ISMS memberi cakupan, otorisasi dan tanggung jawab sehingga kontrol tidak bergantung pada inisiatif individu. DSS05.01 menangani kebutuhan operasional yang lebih segera: memastikan proteksi malware, penyaringan, pelatihan, dan pembaruan benar-benar menjangkau fasilitas pemrosesan. Pemasangan alat saja tidak menggantikan pengelolaan keamanan, sedangkan pengesahan kebijakan saja belum membuktikan perangkat terlindungi. Kedua lapisan itu perlu berjalan bersama.')
-add('DSS04.01 melengkapi rangkaian tersebut dengan menyepakati proses serta dependensi yang harus tetap dapat dilayani ketika gangguan terjadi. Keberhasilan pencadangan tidak sama dengan keberhasilan pemulihan proses transaksi. Setelah cakupan dan tujuan minimum disetujui, organisasi perlu melanjutkan ke analisis dampak, pemilihan strategi, perencanaan dan pengujian sesuai practice DSS04 lainnya. Contoh to-do ini tidak mengklaim bahwa satu practice sudah mencakup seluruh rencana pemulihan.')
-story.append(PageBreak())
-add('Rencana implementasi dan evaluasi','H1X')
-add('Urutan enam bulan dan trade-off','H2X')
-add('Pada bulan pertama, pemetaan konteks, pengumpulan data risiko, identifikasi proses kritis, serta pengendalian malware dasar dapat berjalan paralel dengan pemilik yang jelas. Minggu kedua sampai keempat dipakai untuk mengesahkan appetite, toleransi, serta cakupan ketahanan. Bulan kedua dan ketiga memfokuskan otorisasi ISMS, pembagian tanggung jawab, perbaikan distribusi proteksi, dan analisis kejadian. Bulan keempat sampai keenam dipakai untuk memperluas practice yang masih diperlukan, menguji hasil perbaikan, serta meninjau ulang prioritas berdasarkan bukti. Jadwal adalah usulan kerja; setiap kegiatan harus disesuaikan dengan kapasitas tim dan jadwal layanan vendor.')
-add('Fitur promosi mitra dan analitik lanjutan yang tidak mendesak ditunda sampai bukti integritas dan ketahanan layanan lebih kuat. Konsekuensinya adalah penundaan potensi pertumbuhan tertentu. Keputusan tersebut perlu disetujui pemilik bisnis dan ditinjau ulang, bukan dianggap bahwa inovasi selalu kurang penting. Mengganti seluruh vendor juga tidak menjadi langkah awal karena biaya, transisi, dan ketergantungan yang belum dipetakan dapat menambah risiko.')
-add('Indikator keberhasilan dan validasi','H2X')
-add('Gunakan indikator yang menguji hasil: keputusan strategis material dilengkapi evaluasi risiko; register kejadian memiliki pemilik dan bukti yang dapat ditelusuri; fasilitas pemrosesan tercakup proteksi atau memiliki pengecualian berpersetujuan; peran keamanan dipahami pihak terkait; dan daftar proses kritis telah disepakati bersama kebutuhan layanan pendukung. Untuk uji pemulihan berikutnya, ukur pencapaian target yang benar-benar disahkan bisnis. Target persentase dan batas waktu terperinci ditetapkan setelah baseline diperoleh, sehingga angka contoh tidak diperlakukan sebagai fakta organisasi.')
+add('3. Mengapa kelima objective ini penting','H1X')
+add('EDM03 memberi dasar tata kelola bagi keputusan risiko: evaluasi, arahan dan pengawasannya membantu Delta mempertimbangkan integritas transaksi, data identitas dan ketergantungan pemasok sebagai persoalan bisnis. Tanpa batas penerimaan yang jelas, keputusan menerima gangguan atau penggunaan akses vendor mudah bergantung pada pertimbangan individu. Seluruh practice EDM03 membuat hubungan antara kebutuhan bisnis dan cara mengawasi risiko dapat dijelaskan secara utuh.')
+add('APO12 menyediakan pengelolaan risiko yang mendukung arahan tersebut. Data kejadian yang tersebar perlu dihimpun, dianalisis dan dikonsolidasikan menjadi profil yang dapat dikomunikasikan. Portofolio tindakan serta respons terhadap kejadian menghubungkan informasi risiko dengan pekerjaan perbaikan. Karena itu, kelima prioritas tidak cukup dijelaskan hanya dengan praktik mengumpulkan data atau memasang kontrol tanpa memahami dampaknya pada transaksi dan mitra.')
+add('APO13 memberi kerangka bagi keamanan dan privasi: cakupan ISMS, penanganan risiko, serta pemantauan dan penelaahannya saling melengkapi. DSS05 menerjemahkan kebutuhan perlindungan tersebut ke layanan operasional yang lebih luas, mencakup perangkat, jaringan, identitas, fasilitas, dokumen dan kejadian keamanan. Semua practice dalam kedua objective dibutuhkan untuk menjelaskan perlindungan yang tidak hanya bergantung pada alat antimalware. Tidak adanya kebocoran yang terkonfirmasi tidak menghapus kebutuhan perlindungan, tetapi juga tidak boleh ditulis seolah-olah kebocoran sudah terbukti.')
+add('DSS04 melengkapi perlindungan dengan kontinuitas proses. Keberhasilan cadangan belum menjawab apakah transaksi dan dependensi pemasok dapat dipulihkan dengan informasi yang utuh. Cakupan seluruh practice DSS04 menghubungkan kebijakan, pilihan ketahanan, respons, pengujian, pemeliharaan, kompetensi, cadangan dan pembelajaran setelah layanan kembali. Hal tersebut relevan dengan layanan Delta yang berjalan sepanjang hari dan memerlukan kepastian bagi mitra.')
+add('Secara keseluruhan, hubungan kelima objective adalah dasar keputusan risiko, pengelolaan informasi risiko, kerangka keamanan, pengamanan operasional, dan kesinambungan layanan. Kelengkapannya tampak pada pemetaan seluruh practice dan activities, sedangkan relevansinya ditunjukkan oleh pekerjaan yang dikaitkan dengan fakta Delta. Angka importance contoh tidak membuktikan hasil perhitungan; kesesuaian prioritas kelompok tetap diperiksa melalui workbook Excel yang diunggah terpisah.')
 add('Referensi','H2X')
-add('ISACA. COBIT 2019 Framework: Governance and Management Objectives (2018), halaman PDF 41, 131, 139, 250 dan 257. Sumber cuplikan: PDF yang dibagikan pada portal kuliah. COBIT 2019 Design Toolkit: gunakan workbook resmi yang dibagikan dosen untuk perhitungan Anda.','SmallX')
+add('ISACA. COBIT 2019 Framework: Governance and Management Objectives (2018), objective EDM03, APO12, APO13, DSS04 dan DSS05. Nomor halaman PDF dicantumkan pada setiap cuplikan. Hak cipta sumber COBIT tetap milik ISACA.','SmallX')
 
 def footer(c,doc):
-    c.saveState();c.setStrokeColor(colors.HexColor('#d9dfd9'));c.line(42,39,553,39);c.setFillColor(colors.HexColor('#5b6d65'));c.setFont('Body',8)
-    c.drawString(42,26,'CONTOH FORMAT | Angka importance ilustratif | COBIT 2019')
+    c.saveState();c.setStrokeColor(colors.HexColor('#d9dfd9'));c.line(42,39,553,39)
+    c.setFillColor(colors.HexColor('#5b6d65'));c.setFont('Body',8)
+    c.drawString(42,26,'CONTOH FORMAT | Semua practice/activities | Angka importance ilustratif')
     c.drawRightString(553,26,str(doc.page));c.restoreState()
-doc=SimpleDocTemplate(str(OUT),pagesize=(595.28,841.89),rightMargin=42,leftMargin=42,topMargin=42,bottomMargin=55,title='Contoh Laporan IT Governance Improvement',author='Audit SI - PKN STAN')
+doc=SimpleDocTemplate(str(OUT),pagesize=(595.28,841.89),rightMargin=42,leftMargin=42,topMargin=42,bottomMargin=55,title='Contoh Laporan IT Governance Improvement - Seluruh Practice',author='Audit SI - PKN STAN')
 doc.build(story,onFirstPage=footer,onLaterPages=footer)
 result=fitz.open(OUT)
 for i,page in enumerate(result):page.get_pixmap(matrix=fitz.Matrix(1.1,1.1)).save(WORK/f'page-{i+1:02}.png')
-assert len(result)>=12
-print(f'Created {len(result)} pages: {OUT}')
+manifest={'objectives':codes,'practices':len(practices),'activities':sum(map(len,actions.values())),'pages':len(result),'sourceChecks':checks}
+(WORK/'validation.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+assert OUT.stat().st_size<20*1024*1024
+print(json.dumps({k:v for k,v in manifest.items() if k!='sourceChecks'}))
+print(OUT)
