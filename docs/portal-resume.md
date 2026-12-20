@@ -23,6 +23,8 @@ Migrations: `20261220010000_portal_cisa_resume.sql`, `20261220011000_portal_cisa
 
 Deploy only `portal-resume` using the linked Supabase CLI (`--no-verify-jwt --use-api`; the handler itself verifies the user JWT). Never deploy all functions or change unrelated secrets. Publish the assignment only after frontend and server tests pass.
 
+Publication: `20261220013000_publish_portal_resume.sql`, applied after the actual live browser workflow passed. Live portal commit `3a8cf50`; GitHub Pages deployment succeeded and published frontend content was verified against the checkout (normalizing Git line endings for generated HTML). The real browser test confirmed login, task accordion, image rendering, deadline read-only, and browser-to-Edge-to-database autosave. All temporary QA data was removed.
+
 - `node tests/browser/test-portal-resume.cjs`: account isolation, lost-ack retry with concurrent edits, server-backed Excel import, deadline, admin class/progress/read-only, mobile.
 - `npm run test:assignments`: existing report/team regression tests.
 - `node --dns-result-order=ipv4first tests/integration/test-portal-resume-live.mjs --allow-fixtures`: actual Auth/Edge/DB, sanitization, ownership, class isolation, quotas/atomic rollback, admin, conflicts, deadline and idempotence. Creates and removes only temporary QA records; no real student submission is changed.
