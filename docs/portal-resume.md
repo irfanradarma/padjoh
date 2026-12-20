@@ -2,7 +2,7 @@
 
 Portal frontend: repository `../Audit SI`; backend: Supabase project linked to this journal checkout. No React routes or other journal modules were changed.
 
-Assignment ID `61220000-0000-4000-8000-000000000002`, slug `cisa-domain-1-3-resume`, kind `resume`, individual, classes `7-Sisfo-2` and `7-Sisfo-4`. Deadline `2026-12-25T16:59:59.999Z` (25 December 2026, 23.59 WIB). Outline: the 125 subtopics in the supplied CISA Review Manual 27th Edition (2019), matching the reviewed prototype.
+Assignment ID `61220000-0000-4000-8000-000000000002`, slug `cisa-domain-1-3-resume`, kind `resume`, individual, classes `7-Sisfo-2` and `7-Sisfo-4`. Deadline `2027-01-01T16:59:59.999Z` (1 January 2027, 23.59 WIB), extended by migration `20261220014000_extend_portal_resume_deadline.sql`. Outline: the 125 subtopics in the supplied CISA Review Manual 27th Edition (2019), matching the reviewed prototype.
 
 Students open Login → Tugas → Tugas 2 → Kerjakan resume. The reviewed editor is embedded in the portal page, with Excel download/import, formatting, images and per-domain compiled preview. No Submit button. The last server-acknowledged version before the deadline is the submission. Server authorization/deadline checks, not the browser clock, decide acceptance. After deadline the saved version remains readable. The quiz module is not included.
 
