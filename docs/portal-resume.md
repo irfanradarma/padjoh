@@ -19,7 +19,7 @@ Admin: Tugas 2 → Progres & pengaturan. Filter class, see the complete roster (
 
 ## Deployment and verification
 
-Migrations: `20261220010000_portal_cisa_resume.sql`, then `20261220011000_portal_cisa_resume_outline.sql`. Assignment is initially unpublished. `scripts/operations/build-portal-resume-seed.py` regenerates the outline-only migration. Due to legacy migrations already applied outside history, this rollout applies only these new SQL files and records their versions explicitly; do not blindly reapply older migrations.
+Migrations: `20261220010000_portal_cisa_resume.sql`, `20261220011000_portal_cisa_resume_outline.sql`, and `20261220012000_portal_resume_report_guard.sql`. The last excludes resume tasks from the legacy PDF-only Storage route. Assignment is initially unpublished. `scripts/operations/build-portal-resume-seed.py` regenerates the outline-only migration. Due to legacy migrations already applied outside history, this rollout applies only these new SQL files and records their versions explicitly; do not blindly reapply older migrations.
 
 Deploy only `portal-resume` using the linked Supabase CLI (`--no-verify-jwt --use-api`; the handler itself verifies the user JWT). Never deploy all functions or change unrelated secrets. Publish the assignment only after frontend and server tests pass.
 

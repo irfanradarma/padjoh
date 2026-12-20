@@ -24,6 +24,7 @@ try{
  const[a,b,outsider,admin]=clients;
  assert.equal((await load(a)).revision,0);assert.deepEqual((await load(a)).sections,{});
  const listed=await a.rpc('portal_assignment_list');if(listed.error)throw listed.error;assert.equal(listed.data.tasks.find(t=>t.id===id).kind,'resume');
+ assert.equal((await a.rpc('portal_assignment_can_submit',{p_assignment:id})).data,false);
  assert.ok((await b.rpc('portal_resume_load',{p_assignment_id:id,p_student_id:users[0]})).error);
  assert.ok((await outsider.rpc('portal_resume_load',{p_assignment_id:id})).error);
  assert.ok((await a.from('portal_resume_documents').select('*')).error);
